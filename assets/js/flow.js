@@ -49,7 +49,7 @@ function master(highlight = new Set(), dim = false) {
     } else if (mode === 'top' || mode === 'bottom' || A.cy === B.cy) {
       const dir = B.cx > A.cx ? 1 : -1;
       d = `M${A.cx + dir * 100},${A.cy}H${B.cx - dir * 100}`;
-      lx = (A.cx + B.cx) / 2; ly = A.cy - 9;
+      lx = (A.cx + B.cx) / 2; ly = mode === 'bottom' ? A.cy + 18 : A.cy - 9;
     } else {
       const y = A.y + 54;
       d = `M${A.cx},${y}V${B.cy}H${B.cx}`;

@@ -840,3 +840,9 @@ h4 { font-size: 21px; line-height: 1.3; }
 .photo-card--land img { aspect-ratio: 3 / 2; }
 .photo-card--port img { aspect-ratio: 4 / 5; object-position: 50% 32%; }
 @media (max-width: 860px) { .photo-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* 项目符号列表：这个类之前只在页面里用了，样式漏了，补上 */
+.dots-list { display: grid; gap: 10px; padding-left: 1.2em; margin: 0; }
+.dots-list > li { list-style: disc; color: var(--ink-2); }
+.dots-list > li::marker { color: var(--ink-3); }
+.dots-list > li > b { color: var(--ink); }
