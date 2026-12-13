@@ -187,6 +187,10 @@
           <p><b>一个跑出来才看见的坑：</b>人工节点在恢复时被重放了两次（日志里两条 waiting）。LangGraph 的 interrupt 是从节点开头重放的，所以节点里 <code>interrupt()</code> 之前不能放有副作用的事，否则恢复一次就多做一次。这条不在文档首页，是日志里数出来的。</p>
           <p><b>这一跑没覆盖的：</b>跑的是事实表，不是截图；视觉提取那一步没验（本机内存不够加载视觉模型）。所以它证明的是「回路成立」，不是「整条流水线成立」。</p>
         </div>
+        <pre class="cmd"><code>uv venv --python 3.12 .venv
+uv pip install langgraph langgraph-checkpoint-sqlite
+.venv/bin/python tools/trial/langgraph_resume.py</code></pre>
+        <p class="small">原始记录在仓库里：<a href="https://github.com/wulinjun007/age-friendly-atlas/blob/main/trial/langgraph/summary.json" rel="noopener">summary.json</a>、三个场景的 <code>exec.jsonl</code>、<code>score.json</code>、<code>report.md</code>，以及 <code>issues_v2.json</code>。换一个人跑，节点次数应该一样；不一样就是脚本或模型变了。</p>
 
         <h3>Dify 和 Paperclip 为什么没装</h3>
         <div class="prose">
