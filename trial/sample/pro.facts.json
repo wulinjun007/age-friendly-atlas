@@ -1,0 +1,560 @@
+{
+ "devicePt": 390,
+ "scale": 1.383,
+ "rows": [
+  {
+   "part": "app__back",
+   "text": "‹",
+   "sizePt": 33,
+   "weight": "600",
+   "color": "rgb(85, 85, 85)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 7.46,
+   "boxPt": [
+    58,
+    45
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__bar",
+   "text": "幸福社区卫生服务中心",
+   "sizePt": 21,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__more",
+   "text": "···",
+   "sizePt": 33,
+   "weight": "600",
+   "color": "rgb(85, 85, 85)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 7.46,
+   "boxPt": [
+    58,
+    45
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__search",
+   "text": "搜索科室、医生、疾病",
+   "sizePt": 17,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(236, 238, 241)",
+   "contrast": 2.41,
+   "boxPt": [
+    357,
+    41
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__search",
+   "text": "",
+   "sizePt": null,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(236, 238, 241)",
+   "contrast": 2.41,
+   "boxPt": [
+    19,
+    19
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__ad",
+   "text": "限量 200 份，先到先得",
+   "sizePt": 17,
+   "weight": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "渐变或图片背景",
+   "contrast": null,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__ad",
+   "text": "春季体检套餐 5 折起",
+   "sizePt": 22,
+   "weight": "900",
+   "color": "rgb(255, 255, 255)",
+   "bg": "渐变或图片背景",
+   "contrast": null,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__skip",
+   "text": "跳过 ×",
+   "sizePt": 12,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(0, 0, 0, 0.35)",
+   "contrast": 21,
+   "boxPt": [
+    53,
+    20
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__quick",
+   "text": "预约挂号",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 5.74,
+   "boxPt": [
+    76,
+    71
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__quick",
+   "text": "",
+   "sizePt": null,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(74, 128, 255)",
+   "contrast": 3.61,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__quick",
+   "text": "报告查询",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 5.74,
+   "boxPt": [
+    76,
+    71
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__quick",
+   "text": "",
+   "sizePt": null,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(255, 107, 74)",
+   "contrast": 2.82,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__quick",
+   "text": "在线问诊",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 5.74,
+   "boxPt": [
+    76,
+    71
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__quick",
+   "text": "",
+   "sizePt": null,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(34, 181, 115)",
+   "contrast": 2.65,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__quick",
+   "text": "门诊缴费",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 5.74,
+   "boxPt": [
+    76,
+    71
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__quick",
+   "text": "",
+   "sizePt": null,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(142, 107, 255)",
+   "contrast": 3.69,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__quick",
+   "text": "亲情账户",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(102, 102, 102)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 5.74,
+   "boxPt": [
+    76,
+    71
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__quick",
+   "text": "",
+   "sizePt": null,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(255, 159, 26)",
+   "contrast": 2.05,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__sec",
+   "text": "今日坐诊",
+   "sizePt": 17,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__sec",
+   "text": "更多 ›",
+   "sizePt": 15,
+   "weight": "400",
+   "color": "rgb(176, 176, 182)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.16,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__ava",
+   "text": "王",
+   "sizePt": 19,
+   "weight": "600",
+   "color": "rgb(47, 98, 201)",
+   "bg": "rgb(227, 236, 255)",
+   "contrast": 4.77,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "王建国 主任医师",
+   "sizePt": 18,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "心血管内科 · 余号 3 · 图文 ¥30",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__btn",
+   "text": "预约",
+   "sizePt": 15,
+   "weight": "400",
+   "color": "rgb(74, 128, 255)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 3.61,
+   "boxPt": [
+    47,
+    30
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "doc__ava",
+   "text": "李",
+   "sizePt": 19,
+   "weight": "600",
+   "color": "rgb(47, 98, 201)",
+   "bg": "rgb(227, 236, 255)",
+   "contrast": 4.77,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "李秀兰 副主任医师",
+   "sizePt": 18,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "内分泌科 · 余号 12 · 视频 ¥50",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__btn",
+   "text": "预约",
+   "sizePt": 15,
+   "weight": "400",
+   "color": "rgb(74, 128, 255)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 3.61,
+   "boxPt": [
+    47,
+    30
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "doc__ava",
+   "text": "张",
+   "sizePt": 19,
+   "weight": "600",
+   "color": "rgb(47, 98, 201)",
+   "bg": "rgb(227, 236, 255)",
+   "contrast": 4.77,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "张志明 主治医师",
+   "sizePt": 18,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "呼吸内科 · 余号 27 · 图文 ¥20",
+   "sizePt": 14,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__btn",
+   "text": "预约",
+   "sizePt": 15,
+   "weight": "400",
+   "color": "rgb(74, 128, 255)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 3.61,
+   "boxPt": [
+    47,
+    30
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "首页",
+   "sizePt": 12,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "boxPt": [
+    78,
+    42
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "⌂",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "消息",
+   "sizePt": 12,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "boxPt": [
+    78,
+    42
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "☐",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "服务",
+   "sizePt": 12,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "boxPt": [
+    78,
+    42
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "♢",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "健康",
+   "sizePt": 12,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "boxPt": [
+    78,
+    42
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "◔",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "我的",
+   "sizePt": 12,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "boxPt": [
+    78,
+    42
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "○",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(154, 154, 159)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 2.8,
+   "target": false,
+   "icon": false
+  }
+ ]
+}

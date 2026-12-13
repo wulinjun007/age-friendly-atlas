@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>演示视频取帧页</title>
+<!--
+  这不是给访客看的页面。它把网站自己的界面和模型参数渲染成确定的画面，
+  由 capture.mjs 逐帧截图后交给 ffmpeg 编码成 assets/media 里的两段视频。
+  用法：在站点根目录起一个静态服务器，然后
+    node tools/capture.mjs http://127.0.0.1:8765/tools/render.html eyes   8   30 /tmp/af-frames/eyes
+    node tools/capture.mjs http://127.0.0.1:8765/tools/render.html taps 7.5 30 /tmp/af-frames/taps
+-->
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #fff; }
+  #stage { position: relative; width: 1280px; height: 720px; }
+  .scene { position: absolute; inset: 0; background: #f5f5f7; }
+  .scene h1 { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-size: 40px; }
+  .scene .cap { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font-size: 28px; color: #424245; transition: none; }
+  .phone-slot { position: absolute; top: 158px; width: 300px; height: 640px; transform: scale(0.75); transform-origin: 50% 0; }
+  .slot-label { position: absolute; left: 0; right: 0; top: -84px; text-align: center; font-size: 30px; font-weight: 600; color: #1d1d1f; }
+  .slot-label small { display: block; font-size: 20px; font-weight: 400; color: #515154; margin-top: 2px; }
+  .lens-box { position: relative; }
+  .lens-box .lens-app { height: 100%; }
+  .lens-box .lens-tint { position: absolute; inset: 0; background: #ffcf7a; mix-blend-mode: multiply; pointer-events: none; opacity: 0; }
+  .lane { position: absolute; top: 150px; width: 260px; height: 380px; display: flex; flex-direction: column; align-items: center; }
+  .lane .board { position: relative; width: 260px; height: 270px; }
+  .lane .target { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #0071e3; border-radius: 6px; }
+  .lane .finger { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: rgba(29,29,31,.85); }
+  .lane .dot { position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; }
+  .lane .dot.hit { background: rgba(11,107,46,.78); }
+  .lane .dot.miss { background: rgba(180,35,24,.78); }
+  .lane .count { font-size: 44px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; color: #1d1d1f; margin-top: 8px; }
+  .lane .size { font-size: 20px; line-height: 1.45; color: #515154; text-align: center; min-height: 58px; }
+  .scene .fade { position: absolute; inset: 0; background: #f5f5f7; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script type="module">
+import { vision, hitRate } from '../assets/js/sim.js';
+
+const W = 1280; const H = 720;
+const params = new URLSearchParams(location.hash.slice(1));
+const scene = params.get('scene') || 'eyes';
+const stage = document.getElementById('stage');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (p) => 1 - (1 - p) ** 3;
+
+// 固定种子的随机数：同样的种子得到同样的画面，视频可以逐帧复现
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+let paint = () => {};
+
+if (scene === 'eyes') {
+  // 界面直接取自首页，保证视频和网站里是同一个界面
+  const page = new DOMParser().parseFromString(await (await fetch('../index.html')).text(), 'text/html');
+  const sprite = page.querySelector('body > svg');
+  const apps = page.querySelector('.screen__app').innerHTML;
+  stage.appendChild(document.importNode(sprite, true));
+  stage.insertAdjacentHTML('beforeend', `
+    <div class="scene" id="sc">
+      <h1>同一块屏幕，两双眼睛</h1>
+      <div class="phone-slot" style="left: 270px"><div class="slot-label">30 岁<small>原版</small></div>
+        <div class="phone"><div class="screen lens-box"><div class="screen__app lens-app">${apps}</div><div class="lens-tint"></div></div></div></div>
+      <div class="phone-slot" style="left: 710px"><div class="slot-label" data-look>72 岁<small>原版</small></div>
+        <div class="phone"><div class="screen lens-box"><div class="screen__app lens-app">${apps}</div><div class="lens-tint"></div></div></div></div>
+      <p class="cap" data-cap>左边是 30 岁看到的，右边是 72 岁看到的</p>
+      <div class="fade" data-fade style="opacity:0"></div>
+    </div>`);
+  const slots = [...stage.querySelectorAll('.phone-slot')];
+  const right = slots[1];
+  const v = vision(72);
+  const app = right.querySelector('.lens-app');
+  const tint = right.querySelector('.lens-tint');
+  const cap = stage.querySelector('[data-cap]');
+  const look = stage.querySelector('[data-look]');
+  const fade = stage.querySelector('[data-fade]');
+  const setVersion = (elder) => {
+    app.querySelectorAll('.app').forEach((el) => { el.hidden = el.classList.contains('app--elder') !== elder; });
+    app.style.filter = `blur(${v.blur}px) contrast(${v.contrast}%)`;
+    tint.style.opacity = v.tint;
+    look.innerHTML = elder ? '72 岁<small>适老版</small>' : '72 岁<small>原版</small>';
+    cap.textContent = elder ? '换成适老版：还是 72 岁的眼睛，字和按钮都看得清了' : '左边是 30 岁看到的，右边是 72 岁看到的';
+  };
+  paint = (t) => {
+    setVersion(t >= 3.6);
+    fade.style.opacity = t > 7.4 ? clamp((t - 7.4) / 0.5, 0, 1) : t < 0.4 ? 1 - ease(t / 0.4) : 0;
+  };
+}
+
+if (scene === 'taps') {
+  const SIZES = [22, 32, 44, 56];       // 真实像素尺寸
+  const K = 3;                          // 画面里放大 3 倍显示
+  const SIGMA = 8;                      // 手抖标准差，单位像素
+  const N = 40;
+  const rand = rng(20261213);
+  const gauss = () => {
+    let u = 0; let v = 0;
+    while (!u) u = rand();
+    while (!v) v = rand();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  };
+  stage.innerHTML = `<div class="scene"><h1>手抖 8 像素时，按钮要多大才点得中</h1><p class="cap">每种按钮各点 40 次。绿色是点中，红色是脱靶。</p><div class="fade" data-fade style="opacity:0"></div></div>`;
+  const sc = stage.querySelector('.scene');
+  const lanes = SIZES.map((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'lane';
+    el.style.left = `${120 + i * 260}px`;
+    el.innerHTML = `<div class="board"><div class="target" style="width:${s * K}px;height:${s * K}px"></div><span class="finger"></span></div><div class="count">0 / ${N}</div><div class="size">${s} × ${s} 像素</div>`;
+    sc.insertBefore(el, sc.querySelector('.fade'));
+    const side = s * K;
+    const pts = Array.from({ length: N }, () => {
+      const x = gauss() * SIGMA * K; const y = gauss() * SIGMA * K;
+      return { x, y, hit: Math.abs(x) <= side / 2 && Math.abs(y) <= side / 2 };
+    });
+    pts.forEach((p) => {
+      const d = document.createElement('span');
+      d.className = `dot ${p.hit ? 'hit' : 'miss'}`;
+      d.style.left = `calc(50% + ${p.x.toFixed(1)}px)`;
+      d.style.top = `calc(50% + ${p.y.toFixed(1)}px)`;
+      d.style.opacity = '0';
+      el.querySelector('.board').appendChild(d);
+      p.el = d;
+    });
+    return { el, pts, count: el.querySelector('.count'), size: el.querySelector('.size') };
+  });
+  const fade = sc.querySelector('[data-fade]');
+  const start = 0.6; const step = 0.1;   // 每 0.1 秒落下一个点
+  paint = (t) => {
+    lanes.forEach((lane) => {
+      const shown = clamp(Math.floor((t - start) / step) + 1, 0, N);
+      let hits = 0;
+      lane.pts.forEach((p, i) => {
+        const on = i < shown;
+        p.el.style.opacity = on ? '1' : '0';
+        if (on && p.hit) hits += 1;
+      });
+      lane.count.textContent = `${hits} / ${shown}`;
+      const size = SIZES[lanes.indexOf(lane)];
+      lane.size.innerHTML = `${size} × ${size} 像素` + (shown === N ? `<br>理论值 ${(hitRate(size, SIGMA) * 100).toFixed(1)}%` : '');
+    });
+    fade.style.opacity = t > 6.9 ? clamp((t - 6.9) / 0.5, 0, 1) : t < 0.4 ? 1 - ease(t / 0.4) : 0;
+  };
+}
+
+window.render = async (t) => {
+  paint(t);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return true;
+};
+await window.render(0);
+window.ready = true;
+</script>
+</body>
+</html>

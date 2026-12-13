@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>适老化产品手册：先调到 72 岁，再看你做的页面</title>
+  <meta name="description" content="一台可以调年龄和手抖的手机、一张算得出结果的对比度表、一份中外标准对照、十个最常见的坑。每个结论后面都跟着出处。">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="适老化产品手册">
+  <meta property="og:description" content="把界面调到 72 岁再看你做的页面。每个结论后面都跟着出处。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    // 在首帧渲染前应用大字模式，避免闪一下
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('af-elder-mode') === 'on') document.documentElement.dataset.elder = 'on'; } catch (e) {}
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="i-stroke" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></g>
+    </defs>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 11V9a2 2 0 0 1 4 0v3M17 12a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15A2 2 0 0 1 7.5 12.7L9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="12" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="18" y="9" width="12" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14 14.5c.8-1.4 3.2-1.4 4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        适老化产品手册
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="站内导航">
+        <a href="#data">数据</a>
+        <a href="#standards">标准</a>
+        <a href="#pitfalls">坑</a>
+        <a href="#github">GitHub</a>
+        <a href="workflow.html">工作台</a>
+        <a href="audit.html">方法</a>
+        <a href="sources.html">出处</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="switch" type="button" role="switch" data-elder-toggle aria-checked="false" aria-label="大字模式：放大文字并增强对比度">
+          <span class="switch__track" aria-hidden="true"></span><span class="switch__label">大字模式</span>
+        </button>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 实验一：老花镜。全站只有这里做大胆的处理 -->
+    <section class="hero" id="lens" aria-labelledby="lens-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="lens-title" class="seq">先调到 72 岁，<br>再看你做的页面</h1>
+          <p class="hero__lead seq" style="--d:120ms">旁边这台手机跑的是一个普通的社区医院挂号首页。拖动年龄和手抖，看它变得多模糊、多难点；再切到适老版，还是同样的手，结果就不一样。</p>
+
+          <div class="lens__controls">
+            <div class="lens__row">
+              <div class="seg" role="tablist" aria-label="界面版本" data-index="0">
+                <button type="button" role="tab" data-value="pro" aria-selected="true">原版</button>
+                <button type="button" role="tab" data-value="elder" aria-selected="false">适老版</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sim-age">模拟年龄 <output data-out="age" for="sim-age">72 岁</output></label>
+              <input class="range" id="sim-age" type="range" min="20" max="90" step="1" value="72" data-sim="age">
+            </div>
+            <div class="field">
+              <label for="sim-sigma">手抖幅度 <output data-out="sigma" for="sim-sigma">8px</output></label>
+              <input class="range" id="sim-sigma" type="range" min="0" max="16" step="1" value="8" data-sim="sigma">
+              <p class="small">按落点的标准差算。0 表示手很稳。</p>
+            </div>
+            <dl class="readouts">
+              <div class="readout"><dt>「预约」按钮</dt><dd data-out="size">34×22px</dd></div>
+              <div class="readout" data-state="fail"><dt>点中它的概率</dt><dd data-out="hit">62%</dd></div>
+            </dl>
+            <button class="btn btn--ghost" type="button" data-sim="tap"><svg aria-hidden="true"><use href="#i-tap"/></svg>模拟点击 50 次</button>
+          </div>
+
+          <p class="lens__foot small" data-sim="status" role="status">点一下上面的按钮，看看 50 次点击会落在哪里。</p>
+          <p class="hero__note small seq" style="--d:220ms">这是示意模型：把几种生理变化压成了两个滑杆，用来建立直觉。它不能代替找真人测试。开了右上角的大字模式，这个页面的字会变大，手机里的界面不会变，它是被观察的那一个。</p>
+        </div>
+
+        <div class="lens seq seq--phone" style="--d:260ms">
+          <div class="phone">
+            <div class="screen" aria-hidden="true">
+              <div class="screen__app">
+                <!-- 原版 -->
+                <div class="app app--pro">
+                  <div class="app__status"><span>9:41</span><span>5G ▮▮▮▮</span></div>
+                  <div class="app__bar"><span class="app__back">‹</span><span>幸福社区卫生服务中心</span><span class="app__more">···</span></div>
+                  <div class="app__body">
+                    <div class="app__search"><svg width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg>搜索科室、医生、疾病</div>
+                    <div class="app__ad"><b>春季体检套餐 5 折起</b>限量 200 份，先到先得<span class="app__skip">跳过 ×</span></div>
+                    <div class="app__quick">
+                      <span><i style="background:#4a80ff"><svg aria-hidden="true"><use href="#i-calendar"/></svg></i>预约挂号</span>
+                      <span><i style="background:#ff6b4a"><svg aria-hidden="true"><use href="#i-file"/></svg></i>报告查询</span>
+                      <span><i style="background:#22b573"><svg aria-hidden="true"><use href="#i-chat"/></svg></i>在线问诊</span>
+                      <span><i style="background:#8e6bff"><svg aria-hidden="true"><use href="#i-card"/></svg></i>门诊缴费</span>
+                      <span><i style="background:#ff9f1a"><svg aria-hidden="true"><use href="#i-heart"/></svg></i>亲情账户</span>
+                    </div>
+                    <div class="app__sec">今日坐诊<span>更多 ›</span></div>
+                    <div class="doc"><div class="doc__ava">王</div><div class="doc__meta"><b>王建国 主任医师</b><span>心血管内科 · 余号 3 · 图文 ¥30</span></div><span class="app__btn">预约</span></div>
+                    <div class="doc"><div class="doc__ava">李</div><div class="doc__meta"><b>李秀兰 副主任医师</b><span>内分泌科 · 余号 12 · 视频 ¥50</span></div><span class="app__btn">预约</span></div>
+                    <div class="doc"><div class="doc__ava">张</div><div class="doc__meta"><b>张志明 主治医师</b><span>呼吸内科 · 余号 27 · 图文 ¥20</span></div><span class="app__btn">预约</span></div>
+                  </div>
+                  <div class="app__tabbar"><span><b>⌂</b>首页</span><span><b>☐</b>消息</span><span><b>♢</b>服务</span><span><b>◔</b>健康</span><span><b>○</b>我的</span></div>
+                </div>
+                <!-- 适老版 -->
+                <div class="app app--elder" hidden>
+                  <div class="app__status"><span>9:41</span><span>5G ▮▮▮▮</span></div>
+                  <div class="app__bar"><span class="app__back">‹</span><span>幸福社区医院</span><span class="app__more"></span></div>
+                  <div class="app__body">
+                    <p class="app__greet">上午好，王阿姨<small>今天要做哪件事？</small></p>
+                    <div class="app__big">
+                      <span><i><svg aria-hidden="true"><use href="#i-calendar"/></svg></i>预约挂号</span>
+                      <span><i><svg aria-hidden="true"><use href="#i-file"/></svg></i>查报告</span>
+                    </div>
+                    <div class="app__voice"><svg aria-hidden="true"><use href="#i-mic"/></svg>按住说话，帮我挂号</div>
+                    <div class="app__sec">今天有号<span>共 18 位医生</span></div>
+                    <div class="doc"><div class="doc__ava">王</div><div class="doc__meta"><b>王建国</b><span>主任医师<br>心血管内科，还剩 3 个号</span></div><span class="app__btn">预约</span></div>
+                  </div>
+                  <div class="app__tabbar"><span><b>⌂</b>首页</span><span><b>♡</b>家人</span><span><b>○</b>我的</span></div>
+                </div>
+              </div>
+              <div class="screen__tint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三个关键数字 -->
+    <section class="section section--flush" aria-labelledby="facts-title">
+      <div class="wrap">
+        <h2 id="facts-title" class="visually-hidden">三个关键数字</h2>
+        <div class="facts">
+          <div class="fact"><p class="fact__value"><span data-count="3.23" data-decimals="2">3.23</span><small>亿人</small></p><p class="fact__label">中国 60 岁及以上人口</p><p class="fact__note">2025 年末。一年里多了 1307 万人<sup class="cite"><a href="sources.html#s1">1</a></sup><sup class="cite"><a href="sources.html#s2">2</a></sup></p></div>
+          <div class="fact"><p class="fact__value"><span data-count="23.0" data-decimals="1">23.0</span><small>%</small></p><p class="fact__label">占总人口的比例</p><p class="fact__note">十个人里有两个多。2020 年是 18.7%<sup class="cite"><a href="sources.html#s1">1</a></sup><sup class="cite"><a href="sources.html#s4">4</a></sup></p></div>
+          <div class="fact"><p class="fact__value"><span data-count="53.7" data-decimals="1">53.7</span><small>%</small></p><p class="fact__label">60 岁及以上人口的互联网使用率</p><p class="fact__note">截至 2025 年 12 月。另外四成多不上网<sup class="cite"><a href="sources.html#s5">5</a></sup></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一个真实场景 -->
+    <section class="section" aria-labelledby="scene-title">
+      <div class="wrap photo-band">
+        <figure class="photo-band__media">
+          <picture>
+            <source type="image/avif" srcset="assets/img/waiting-hall-960.avif 960w, assets/img/waiting-hall-1600.avif 1600w" sizes="(max-width: 1080px) 100vw, 56vw">
+            <source type="image/webp" srcset="assets/img/waiting-hall-960.webp 960w, assets/img/waiting-hall-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 56vw">
+            <img src="assets/img/waiting-hall-960.webp" width="960" height="721" loading="lazy" decoding="async" alt="一位穿红外套、头发花白的阿姨坐在车站候车厅的长椅上低头看手机，手机连着一根充电线，旁边放着一个包">
+          </picture>
+          <figcaption>车站候车厅。照片：Unsplash 上的 northwoodn<sup class="cite"><a href="sources.html#p3">3</a></sup></figcaption>
+        </figure>
+        <div class="photo-band__copy">
+          <h2 id="scene-title">设计稿里的界面，最后是在这样的地方被用起来的</h2>
+          <p class="lead">光线不定，有人来回走，手机还连着充电线。她可能戴着老花镜，手指也不像年轻时那么准。</p>
+          <p>上面的模拟器调的是眼睛。这张照片提醒的是另一件事：环境。把页面放到晃动、嘈杂、着急的场景里再看一遍，很多问题会自己冒出来。</p>
+        </div>
+      </div>
+    </section>
+    <!-- 数据 -->
+    <section class="section section--alt" id="data" aria-labelledby="data-title">
+      <div class="wrap stack--xl">
+        <div class="section-head">
+          <h2 id="data-title">这不是一小撮人</h2>
+          <p class="lead">2020 年到 2025 年，60 岁及以上人口的占比从 18.7% 升到 23.0%，五年涨了 4.3 个百分点。前一个十年涨了 5.4 个百分点。</p>
+        </div>
+        <figure class="figure" data-chart="trend">
+          <figcaption>数据来自国家统计局的年度统计公报和第七次全国人口普查公报。2010 年那个点是由普查公报里“上升 5.44 个百分点”一句推算的，所以画成空心；从它到 2020 年那一段是点线，中间十年的数没有放进来，只是把两个点连起来。<a href="data/population-60plus.csv" download>下载这组数据（CSV）</a></figcaption>
+        </figure>
+        <figure class="figure" data-chart="provinces">
+          <figcaption>2020 年第七次全国人口普查，各省 60 岁及以上人口占比。竖线是全国平均 18.70%。最高的是辽宁 25.72%，最低的是西藏 8.52%。标出来的两个是重庆和四川。<a href="data/provinces-2020.csv" download>下载这组数据（CSV）</a><sup class="cite"><a href="sources.html#s4">4</a></sup></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 标准 -->
+    <section class="section" id="standards" aria-labelledby="standards-title">
+      <div class="wrap stack--lg">
+        <div class="section-head">
+          <h2 id="standards-title">标准怎么说</h2>
+          <p class="lead">字号、按钮、对比度这些事，拿四份文件逐条对一遍：工信部的两份规范、WCAG 2.2，和苹果的人机界面指南。要求不一样的时候，按最严的那条做最稳妥。左右滑动可以看全。</p>
+        </div>
+        <div class="matrix-wrap" data-matrix><table class="matrix"></table></div>
+        <div class="callout">
+          <p>WCAG 的 AA 门槛 4.5:1，是按“大约 80 岁老人的典型视力（20/40）”定的；AAA 的 7:1 对应 20/80。这是 W3C 在 1.4.3 的说明文档里自己写的。所以对老年用户，AA 只是及格线。<sup class="cite"><a href="sources.html#s14">14</a></sup></p>
+          <p>还有一句得说在前面：评测 60 分算合格，不等于老人真的会用。评测查的是规定的事有没有做，用起来顺不顺，得找人试。<sup class="cite"><a href="sources.html#s7">7</a></sup></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 时间线 -->
+    <section class="section section--alt" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap stack--lg">
+        <div class="section-head">
+          <h2 id="timeline-title">这些年发生了什么</h2>
+          <p class="lead">下面每一条都读过原文。只读到通知页、没读到正文的，会直接写出来。</p>
+        </div>
+        <ol class="timeline">
+          <li data-kind="policy"><time datetime="2020-11">2020.11</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>国办发〔2020〕45号</h3><p>《关于切实解决老年人运用智能技术困难的实施方案》。围绕出行、就医、消费、文娱、办事等高频事项，并写明“鼓励企业提供相关应用的‘关怀模式’、‘长辈模式’”。<sup class="cite"><a href="sources.html#s8">8</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2020-12">2020.12</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>工信部启动专项行动</h3><p>文号是工信部信管〔2020〕200号。首批 115 家网站、43 个 App 做适老化及无障碍改造。方案原文说当时的局面是老年人“不敢用、不会用、不能用”。<sup class="cite"><a href="sources.html#s6">6</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2021-02">2021.02</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>“一键进入”人工客服</h3><p>工信部信管函〔2021〕18号，要求完善针对老年人的“一键进入”人工客服功能。<sup class="cite"><a href="sources.html#s12">12</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2021-04">2021.04</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>两份通用设计规范出台</h3><p>工信厅信管函〔2021〕67号的附件，就是上面标准对照表里的《网站适老化通用设计规范》和《App 适老化通用设计规范》。同时发布评测体系：100 分制，60 分合格。<sup class="cite"><a href="sources.html#s7">7</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2023-03">2023.03</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>39 项适老化国家标准立项</h3><p>国标委下达专项计划，制定 35 项、修订 4 项。里面有《考虑颜色视觉随年龄变化的颜色组合方法》和《不同年龄人群最小可视字符尺寸的估计方法》。注意这些是计划项目，不是已经发布的标准。<sup class="cite"><a href="sources.html#s11">11</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2023-06">2023.06</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>《无障碍环境建设法》通过</h3><p>2023 年 9 月 1 日施行。第三十三条：移动智能终端设备等产品“应当逐步具备语音、大字等无障碍功能”。第三十二条：用财政资金建的网站、平台、App 应当逐步符合无障碍标准。<sup class="cite"><a href="sources.html#s10">10</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2023-12">2023.12</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>《促进数字技术适老化高质量发展工作方案》</h3><p>工信部信管〔2023〕251号印发。我们只核到了通知页，方案正文是 PDF 附件，没有读到，所以不转述它的内容。<sup class="cite"><a href="sources.html#s18">18</a></sup></p></div></li>
+          <li data-kind="policy"><time datetime="2024-01">2024.01</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>国办发〔2024〕1号，银发经济</h3><p>文件给“银发经济”下了定义，并提出“开展数字适老化能力提升工程，推进互联网应用改造，保留涉及老年人的高频事项线下服务”。原文没有设带年份的阶段目标。<sup class="cite"><a href="sources.html#s9">9</a></sup></p></div></li>
+          <li data-kind="global"><time datetime="2019-04">欧盟</time><span class="timeline__node" aria-hidden="true"></span><div class="timeline__body"><h3>欧洲无障碍法案</h3><p>欧盟委员会的页面写明，法案覆盖智能手机、银行服务、电子商务、电子书、客运交通等产品和服务，受益者是残障人士和老年人。它的适用日期我们没有在一手来源上核到，所以这里不写。<sup class="cite"><a href="sources.html#s16">16</a></sup></p></div></li>
+        </ol>
+      </div>
+    </section>
+    <!-- 实验二：对比度计算器 -->
+    <section class="section" id="contrast" aria-labelledby="contrast-title">
+      <div class="wrap stack--lg">
+        <div class="section-head">
+          <h2 id="contrast-title">你选的两个颜色，算一下</h2>
+          <p class="lead">对比度靠眼睛估不准。把设计稿里的两个色值填进去，结果直接告诉你过不过。</p>
+        </div>
+        <div class="lab lab--contrast">
+          <div class="chips" role="group" aria-label="用常见的配色试一试">
+            <button class="chip" type="button" data-fg="#8e8e93" data-bg="#ffffff">浅灰字，白底</button>
+            <button class="chip" type="button" data-fg="#0066cc" data-bg="#ffffff">链接蓝，白底</button>
+            <button class="chip" type="button" data-fg="#ffffff" data-bg="#0071e3">白字，品牌蓝按钮</button>
+            <button class="chip" type="button" data-fg="#ffffff" data-bg="#ffd60a">白字，黄色提示条</button>
+            <button class="chip" type="button" data-fg="#1d1d1f" data-bg="#ffd60a">黑字，黄色提示条</button>
+          </div>
+          <div class="contrast-grid">
+            <div class="swatch">
+              <p class="ratio">4.70:1</p>
+              <p class="demo">王建国 主任医师，心血管内科，还剩 3 个号。</p>
+            </div>
+            <div class="verdicts"></div>
+          </div>
+          <div class="color-inputs">
+            <label>文字颜色<input type="color" data-contrast="fg-picker" value="#ffffff" aria-label="选文字颜色"><input type="text" data-contrast="fg-text" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off" aria-label="文字颜色的十六进制值"></label>
+            <label>背景颜色<input type="color" data-contrast="bg-picker" value="#0071e3" aria-label="选背景颜色"><input type="text" data-contrast="bg-text" value="#0071E3" maxlength="7" spellcheck="false" autocomplete="off" aria-label="背景颜色的十六进制值"></label>
+          </div>
+          <p class="small">算法是 WCAG 2.x 规定的相对亮度公式，四条线的门槛也都出自 WCAG 2.2。“大字”指不小于 24 像素，或者不小于 19 像素的粗体。<sup class="cite"><a href="sources.html#s13">13</a></sup> 算出来只是第一步：户外反光、屏幕调暗、老花，都会让同样的数字变得更难读。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt pitfalls" id="pitfalls" data-lens="off" aria-labelledby="pitfalls-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="pitfalls-title">十个最常见的坑</h2>
+          <p class="lead">左边是经常见到的做法，右边是改过的版本。左边的演示是故意做坏的，别照着抄。</p>
+          <p class="lead">时间不够，就先改第 1、3、4、5、6 条：字看得清、按钮点得中、弹窗关得掉、验证码过得去、第一屏没有广告。这五项，工信部的规范都写成了能逐条检查的硬要求。</p>
+        </div>
+        <div class="lens-toggle">
+          <button class="switch" type="button" role="switch" data-lens-toggle aria-checked="false">
+            <span class="switch__track" aria-hidden="true"></span><span class="switch__label">戴上老花镜看左边的版本</span>
+          </button>
+          <p class="small">会按上面老花镜里调好的年龄，给左边的演示加上同样的模糊和发黄。</p>
+        </div>
+
+        <div class="pitfall__list">
+          <article class="pitfall-item">
+            <h3>1. 提示文字又浅又小</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>常见做法</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-card"><p class="ui-title">王建国 主任医师</p><p class="ui-hint" style="font-size:10px">心血管内科 · 余号 3 · 图文 ¥30</p></div></div>
+                <p class="pitfall__why">10px 的灰字，对比度只有 2.7:1。在户外、或者老花之后，基本读不出来。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-card"><p class="ui-title ui-title--fix">王建国 主任医师</p><p class="ui-hint--fix">心血管内科，还剩 3 个号</p></div></div>
+                <p class="pitfall__why"><b>主要文字不小于 18dp/pt，对比度至少 4.5:1。</b>把“图文 ¥30”这种行话换成能直接看懂的话。<sup class="cite"><a href="sources.html#s7">7</a></sup><sup class="cite"><a href="sources.html#s13">13</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>2. 字一放大就被截断</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>字号调到最大</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-card" style="max-width:250px"><p class="ui-title" style="font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">张淑芬 主任医师 内分泌科</p><p class="ui-hint">名字后面被省略号吃掉了</p></div></div>
+                <p class="pitfall__why">字号写死成像素，容器又不许换行。放大功能等于摆设。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-card" style="max-width:250px"><p class="ui-title ui-title--fix">张淑芬<br>主任医师<br>内分泌科</p></div></div>
+                <p class="pitfall__why"><b>文字能放大到 200% 而不丢内容。</b>行高跟着字号走，容器允许换行。<sup class="cite"><a href="sources.html#s13">13</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>3. 按钮又小又挤</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>一行挤三个</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-row" style="margin-top:0;gap:6px"><button class="ui-btn" tabindex="-1">预约</button><button class="ui-btn" tabindex="-1">咨询</button><button class="ui-btn" tabindex="-1">导航</button></div></div>
+                <p class="pitfall__why">每个按钮只有 34×22 像素，间距 6 像素。手一抖就容易按到旁边的。<sup class="cite"><a href="sources.html#s7">7</a></sup></p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo" style="align-content:center;gap:12px"><button class="ui-btn--fix" tabindex="-1">预约挂号</button><button class="ui-btn--fix ui-btn--line" tabindex="-1">在线咨询</button><button class="ui-btn--fix ui-btn--line" tabindex="-1">去医院怎么走</button></div>
+                <p class="pitfall__why"><b>适老版的主要按钮按 60×60dp/pt 画，普通页面至少 44×44。</b>最常用的那个做成实心，一眼能认出来。<sup class="cite"><a href="sources.html#s7">7</a></sup><sup class="cite"><a href="sources.html#s13">13</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>4. 关闭按钮只有几个像素</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>右下角的“跳过”</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-banner"><b>春季体检套餐 5 折起<br>限量 200 份</b><span class="ui-skip">跳过 ×</span></div></div>
+                <p class="pitfall__why">9 像素的字，点击区域大约 30×18 像素，还压在花哨的背景上。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-notice"><p class="ui-title ui-title--fix">本周社区体检通知</p><p class="ui-hint--fix">周三、周五上午，一楼大厅</p><span class="ui-skip--fix">关闭</span></div></div>
+                <p class="pitfall__why"><b>“关闭”点击区域不小于 44×44dp/pt，写成字，不用小叉。</b>适老版界面里严禁广告。<sup class="cite"><a href="sources.html#s7">7</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>5. 验证码看不清，还倒计时</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>图形验证码加倒计时</header>
+                <div class="pitfall__demo" data-lens-target><div><div class="ui-otp"><span style="font-family:Georgia,serif;font-style:italic">8</span><span style="font-family:Georgia,serif">q</span><span style="font-family:Georgia,serif;font-weight:700">7</span><span style="font-family:Georgia,serif;font-style:italic">M</span></div><p class="ui-hint" style="margin-top:12px;text-align:center">59 秒后失效</p></div></div>
+                <p class="pitfall__why">扭曲的小字母加一个一直在跳的倒计时，看错了都没时间重来。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div><div class="ui-otp ui-otp--fix"><span>8</span><span>4</span><span>2</span><span>9</span></div><p class="ui-hint--fix" style="margin-top:14px">已自动填入短信里的验证码</p></div></div>
+                <p class="pitfall__why"><b>验证码放大不低于 2 倍，并提供视觉以外的形式（如语音）。</b>短时限的验证码要能延长。<sup class="cite"><a href="sources.html#s7">7</a></sup><sup class="cite"><a href="sources.html#s13">13</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>6. 广告和诱导下载占了第一屏</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>开屏就是一个礼包</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-banner" style="height:118px"><b style="font-size:20px">恭喜获得体检礼包<br><span style="font-size:14px;font-weight:400">立即下载 App 领取</span></b><span class="ui-skip">跳过</span></div></div>
+                <p class="pitfall__why">真正的功能被挤到第二屏，想看病的人先得穿过一片促销。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-card" style="max-width:100%"><p class="ui-title ui-title--fix">系统维护通知</p><p class="ui-hint--fix" style="margin-top:6px">今晚 23:00 到 23:10，期间不能缴费</p><button class="ui-btn--fix" tabindex="-1" style="margin-top:14px;width:100%">我知道了</button></div></div>
+                <p class="pitfall__why"><b>适老版界面严禁广告内容和插件，没有诱导下载、诱导付款的按键。</b>通知只说和用户有关的事。<sup class="cite"><a href="sources.html#s7">7</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>7. 只有手势，没有按钮</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>只能左滑返回</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-gesture">← 左滑返回 →</div></div>
+                <p class="pitfall__why">屏幕上没有一个能看见的返回按钮。不知道这个手势的人就卡在这一页。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><button class="ui-btn--fix" tabindex="-1" style="min-width:150px">‹ 返回</button></div>
+                <p class="pitfall__why"><b>每个手势都有一个看得见的按钮替代。</b>左滑照样能用，但不是唯一的路。<sup class="cite"><a href="sources.html#s13">13</a></sup><sup class="cite"><a href="sources.html#s15">15</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>8. 自己会动的轮播</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>每 1.5 秒自动换一张</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-banner ui-banner--auto"><div class="ui-dots"><i class="on"></i><i></i><i></i></div></div></div>
+                <p class="pitfall__why">刚想看清第二张，它已经翻到第三张了。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-banner ui-banner--fix" style="display:grid;place-items:center"><div class="ui-row" style="margin-top:0;gap:10px"><button class="ui-btn ui-btn--sm" tabindex="-1" style="min-height:44px">上一张</button><span class="ui-hint--fix">1 / 3</span><button class="ui-btn ui-btn--sm" tabindex="-1" style="min-height:44px">下一张</button></div></div></div>
+                <p class="pitfall__why"><b>不动，或者停下来。</b>自动开始、超过 5 秒的移动内容，要能暂停、停止或隐藏。<sup class="cite"><a href="sources.html#s13">13</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>9. 入口太多太密</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>一屏 10 个小图标</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-grid10"><span><i></i>预约挂号</span><span><i></i>报告查询</span><span><i></i>在线问诊</span><span><i></i>处方续费</span><span><i></i>亲情账户</span><span><i></i>住院服务</span><span><i></i>体检预约</span><span><i></i>疫苗接种</span><span><i></i>健康档案</span><span><i></i>满意度</span></div></div>
+                <p class="pitfall__why">图标 30 像素，说明文字 10 像素。十个长得一样，最常用的那个也不突出。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-tiles"><span>预约挂号</span><span>查报告</span><span>问医生</span><span>我的家人</span></div></div>
+                <p class="pitfall__why"><b>只留最常用的四个。</b>其余收进“更多”。入口的标准名字是“长辈版”，搜索要能直达。<sup class="cite"><a href="sources.html#s7">7</a></sup><sup class="cite"><a href="sources.html#s15">15</a></sup></p></div>
+            </div>
+          </article>
+
+          <article class="pitfall-item">
+            <h3>10. 提示一闪就没了</h3>
+            <div class="pitfall">
+              <div class="pitfall__pane pitfall__pane--before pitfall__pane--split"><header>预约成功，2 秒后消失</header>
+                <div class="pitfall__demo" data-lens-target><div class="ui-toast">预约成功</div></div>
+                <p class="pitfall__why">没看清是哪天哪个科，它就没了。也没地方再查。</p></div>
+              <div class="pitfall__pane pitfall__pane--after"><header>改后</header>
+                <div class="pitfall__demo"><div class="ui-card" style="max-width:100%"><p class="ui-title ui-title--fix">预约成功</p><p class="ui-hint--fix" style="margin-top:6px">周三上午 9:20，内科 3 诊室</p><button class="ui-btn--fix" tabindex="-1" style="margin-top:14px;width:100%">查看预约单</button></div></div>
+                <p class="pitfall__why"><b>重要信息留在屏幕上，由用户自己关掉。</b>时间地点写清楚。涉及交易的提交，10 分钟内可以撤销。<sup class="cite"><a href="sources.html#s7">7</a></sup><sup class="cite"><a href="sources.html#s15">15</a></sup></p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 两段演示视频 -->
+    <section class="section" id="videos" aria-labelledby="videos-title">
+      <div class="wrap stack--lg">
+        <div class="section-head">
+          <h2 id="videos-title">两段可以直接发到群里的片子</h2>
+          <p class="lead">没有配音。画面和参数都来自本站的代码，取帧页在仓库的 tools 目录里，可以自己重新渲染。</p>
+        </div>
+        <div class="grid grid--2">
+          <figure class="videocard" data-video="eyes">
+            <video muted loop playsinline preload="none" poster="assets/media/eyes-poster.jpg" width="1280" height="720" aria-label="视频：同一块屏幕，30 岁和 72 岁看到的区别，以及换成适老版之后的样子">
+              <source src="assets/media/eyes.mp4" type="video/mp4">
+            </video>
+            <div class="videocard__bar"><span class="videocard__cap">同一块屏幕，两双眼睛</span><button class="btn btn--sm" type="button" data-video-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>播放</button></div>
+          </figure>
+          <figure class="videocard" data-video="taps">
+            <video muted loop playsinline preload="none" poster="assets/media/taps-poster.jpg" width="1280" height="720" aria-label="视频：手抖 8 像素时，22、32、44、56 像素的按钮各点 40 次的结果">
+              <source src="assets/media/taps.mp4" type="video/mp4">
+            </video>
+            <div class="videocard__bar"><span class="videocard__cap">手抖的时候，按钮要多大</span><button class="btn btn--sm" type="button" data-video-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>播放</button></div>
+          </figure>
+        </div>
+        <p class="small">两段视频都是示意模型，不是实测数据。手抖那段用的是高斯落点估算，和上面模拟器里的算法是同一个。</p>
+      </div>
+    </section>
+    <!-- GitHub -->
+    <section class="section" id="github" aria-labelledby="github-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="github-title">GitHub 上有什么，没什么</h2>
+          <p class="lead">先说没找到的：专门做适老化设计的仓库几乎没有，最大的几个也就二十来个星。能用的是通用无障碍工具和各大厂设计系统里的无障碍章节。</p>
+          <p class="lead">我们从 93 个设计系统和工具类仓库里挑了 50 个。排名按星数，但给七个类别各留了保底名额，免得小而相关的项目被通用组件库挤掉。</p>
+          <p class="lead">榜上名次最高的几个，其实是给编码智能体读的设计规则文件，不是传统意义上的设计系统。2026 年的“设计规范”，正在从给人看的文档变成给机器读的规则。</p>
+        </div>
+        <div class="table-tools" aria-controls="tbl-ds">
+          <div class="search">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" placeholder="搜仓库或用途，比如：对比度" aria-label="在设计系统表里搜索">
+          </div>
+          <div class="chips" role="group" aria-label="按类别筛选" data-single></div>
+          <span data-count-visible aria-live="polite">50 / 50</span>
+        </div>
+        <div class="table-wrap" id="tbl-ds" data-table="design-systems">
+          <table class="data-table"><caption class="visually-hidden">GitHub 设计系统与工具 Top 50，2026 年 12 月 13 日的星数</caption></table>
+        </div>
+        <p class="small" style="margin-top:14px">星数、许可证、推送日期来自 2026 年 12 月 13 日的 GitHub API 快照。“已采用”表示本站真的用到了它的做法，“仅参考”表示看过但没直接用。20 个自动化工作台的榜单在<a href="workflow.html">工作台</a>页。</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="health" aria-labelledby="health-title">
+      <div class="wrap stack--lg">
+        <div class="section-head"><h2 id="health-title">本站体检报告</h2><p class="lead">讲适老化的站点，自己得先过关。下面是第三方工具对这个线上站点的检查结果。</p></div>
+        <!-- HEALTH:TODO -->
+      </div>
+    </section>
+
+    <!-- 收尾：读者接下来做什么 -->
+    <section class="section" id="next" aria-labelledby="next-title">
+      <div class="wrap stack--lg">
+        <div class="section-head">
+          <h2 id="next-title">看完之后，做这三件事</h2>
+          <p class="lead">这个页面帮不了老人的忙。能帮忙的，是你回去改的那一屏。</p>
+        </div>
+        <ol class="rule-list">
+          <li><b>1. 先改一屏</b><div>挑你手上正在做的一个页面，按前面说的五项过一遍：字、按钮、关闭、验证码、广告。拿不准的颜色，回到上面算一下。</div></li>
+          <li><b>2. 找三个人</b><div>三位 60 岁以上的人，各二十分钟。只给任务，不给操作步骤：挂一个号、把字调大、关掉一个弹窗。你在旁边看着，别出声，记下他卡在哪一步。</div></li>
+          <li><b>3. 改完再测</b><div>把卡住的地方改掉，再找一个人测同样的三个任务。两次之间少了哪几个卡点，这就是你作品集里最有说服力的一段。</div></li>
+        </ol>
+        <div class="callout">
+          <h3>发现哪里写错了</h3>
+          <p>在 <a href="https://github.com/wulinjun007/age-friendly-atlas/issues" rel="noopener">仓库的 issue</a> 里写上是哪一句、你查到的原文是什么。核实之后会改掉，并在<a href="sources.html">出处页</a>留一条更正记录。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__cols">
+        <div>
+          <h2>适老化产品手册</h2>
+          <p>一本有出处的手册。每个结论后面都跟着来源，每个演示都能亲手调。没核实的地方会直接写“没核实”。</p>
+        </div>
+        <div>
+          <h2>本页</h2>
+          <ul>
+            <li><a href="#lens">老花镜</a></li>
+            <li><a href="#contrast">算对比度</a></li>
+            <li><a href="#data">数据</a></li>
+            <li><a href="#standards">标准对照</a></li>
+            <li><a href="#pitfalls">十个坑</a></li>
+            <li><a href="#github">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>研究</h2>
+          <ul>
+            <li><a href="workflow.html">20 个自动化工作台</a></li>
+            <li><a href="audit.html">七问与思维模型</a></li>
+            <li><a href="sources.html">全部出处</a></li>
+            <li><a href="#health">体检报告</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>仓库</h2>
+          <ul>
+            <li><a href="https://github.com/wulinjun007/age-friendly-atlas">在 GitHub 上查看</a></li>
+            <li><a href="https://github.com/wulinjun007/age-friendly-atlas/blob/main/DESIGN.md">DESIGN.md</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p>文字与自制图表以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" rel="noopener">CC BY 4.0</a> 共享；代码以 MIT 许可发布。照片与第三方截图归原作者，见出处页。</p>
+        <p>最后核对：2026 年 12 月 13 日</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

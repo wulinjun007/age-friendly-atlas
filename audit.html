@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方法与自检：这份手册哪里靠不住</title>
+  <meta name="description" content="七个第一性原理问题、二十个思维模型的逐条核对结论、二十条风险的检测办法，以及五轮优化的修改记录。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('af-elder-mode') === 'on') document.documentElement.dataset.elder = 'on'; } catch (e) {}
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="i-stroke" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></g>
+    </defs>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 11V9a2 2 0 0 1 4 0v3M17 12a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15A2 2 0 0 1 7.5 12.7L9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+<header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="12" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="18" y="9" width="12" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14 14.5c.8-1.4 3.2-1.4 4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        适老化产品手册
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="站内导航">
+        <a href="index.html#data">数据</a>
+        <a href="index.html#standards">标准</a>
+        <a href="index.html#pitfalls">坑</a>
+        <a href="index.html#github">GitHub</a>
+        <a href="workflow.html">工作台</a>
+        <a href="audit.html">方法</a>
+        <a href="sources.html">出处</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="switch" type="button" role="switch" data-elder-toggle aria-checked="false" aria-label="大字模式：放大文字并增强对比度">
+          <span class="switch__track" aria-hidden="true"></span><span class="switch__label">大字模式</span>
+        </button>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单">
+        <svg aria-hidden="true"><use href="index.html#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+<main id="main">
+  <section class="section">
+    <div class="wrap stack--xl">
+      <div class="section-head">
+        <h1 class="h-sub">方法与自检</h1>
+        <p class="lead">这一页是给愿意较真的人看的：手册是怎么做出来的，用过哪几把尺子量过，量出了什么问题，哪些问题到现在也没解决。</p>
+      </div>
+
+      <div class="stack" id="questions">
+        <h2>七个问题</h2>
+        <p class="prose">对象是整件事：给交互设计师做一本适老化的证据手册，外加一套「界面适老化评审」的工作流。</p>
+
+        <h3>1. 哪些是照搬行业惯例？哪些只是历史习惯，不是客观真理？</h3>
+        <div class="prose">
+          <p><b>有依据的：</b>44×44 的点击目标来自人体工学研究，被苹果和 WCAG 的 AAA 级采用；文字要能放大到 200% 是反复验证过的做法；AA 的 4.5:1 对比度门槛，W3C 自己写明是按大约 80 岁老人的典型视力定的。</p>
+          <p><b>只是习惯的：</b></p>
+          <ul class="dots-list">
+            <li>「长辈版」是一个单独的模式。行业都这么做，工信部的规范也把它写成了标准入口名。但它的副作用是把老人分到一个功能被砍过的版本里。主版本本身足够清楚，比另做一个版本更根本。</li>
+            <li>「越大越好」。字号太大，一屏信息太少，来回滚动反而丢了上下文。WCAG 不规定最小字号，只要求能放大，说明「可调」比「固定的大」更重要。</li>
+            <li>「老年人不用智能设备」。2025 年底 60 岁及以上人口的互联网使用率是 53.7%，这个说法已经过时一半了。</li>
+            <li>「60 岁就是老人」。这是统计和政策的口径，不是生理事实。两个 70 岁的人之间差距，可能比一个 40 岁和一个 70 岁的人之间还大。</li>
+            <li>「给老人用的界面要大红大绿」。晶状体老化确实让人对蓝色不那么敏感，但对策是提高对比度，而不是把所有东西染成暖色。</li>
+          </ul>
+        </div>
+
+        <h3>2. 基础构成单元是什么？成本多少？溢价在哪？</h3>
+        <div class="prose">
+          <p>单元是<b>一条能核验的规则</b>：原文、数值、判定方法、一个反例、一个改法。标准对照表里是 13 个维度、大约 30 条；坑清单是 10 组。</p>
+          <p>成本：核一条规则，找到原文并对上，10 到 20 分钟；做一组改前改后的演示，15 分钟；一张带出处的图，半小时；一段演示视频，20 分钟，另加一小时的一次性成本（写取帧工具）。第一版整体大约一天。</p>
+          <p>溢价在三处。一是<b>合规</b>：同样一条规则，企业为了过评测、拿标识、进欧盟市场，愿意付的钱比买一条「设计建议」多得多。二是<b>真人证据</b>：找五位 60 岁以上的人做任务测试得到的结果，脚本复制不了。三是<b>行业流程</b>：医院、银行、政务的评审怎么做，外人不知道。</p>
+        </div>
+
+        <h3>3. 需求是谁的？原始问题还在吗？删什么？什么时候才值得上工具？</h3>
+        <div class="prose">
+          <p>三方。老人想把事办成：挂号、缴费、和家人视频。企业想过评测、别出事。设计师想证明自己懂这件事，并且有东西能复用。</p>
+          <p>原始问题，工信部 2020 年的原话是老年人「不敢用、不会用、不能用」。它还在，但样子变了。2020 年缺的是大字版；现在大字版大多有了，卡人的环节挪到了验证码、实名、广告和「长辈版」里被砍掉的功能上。<b>这句话是假设，没有实测过</b>，要量过几个真实 App 才能当结论。</p>
+          <p>可以直接删的：国际组织的宏观数据（没核到，对改界面帮助也小）、产业图谱、家居和空间适老化、榜上 34 个「仅参考」的仓库。</p>
+          <p>什么时候上工具：规则只有十几条的时候，人对着表看比搭系统快。等规则过了三十条、需要对着成批截图判定，自动化才开始划算。所以现在的答案是：<b>先写一个几十行的检查脚本，不搭多智能体系统。</b></p>
+        </div>
+
+        <h3>4. 规模极大时问题还在吗？从零重做会怎么做？</h3>
+        <div class="prose">
+          <p>要审一千个页面的时候，「讲道理的手册」就不够用了，问题变成「规则执行不一致」和「改完又坏」。那时候需要的是规则引擎、一套评测样本和回归检查。</p>
+          <p>从零重做，顺序会反过来：先把工信部规范和 WCAG 写成机器能读的规则，做一个判定器，让说明书从规则里自动生成。手册是判定器的副产品，不是反过来。另外，第一天就去找真人测试，不留到「以后」。</p>
+        </div>
+
+        <h3>5. 护城河是静态资源，还是迭代和整套交付？对手抄怎么办？</h3>
+        <div class="prose">
+          <p>这份手册本身没有护城河。任何人用 AI 花一天就能复制八成。GitHub 上几乎没有人专门做适老化设计，不是因为没人想到，而是它不难。</p>
+          <p>能守住的只有三样：持续更新、每条规则背后有真人实测数据的规则集；和具体行业流程绑定的样本库；以及「每个数字都有出处、错了公开改」攒下的信任。</p>
+          <p>对手抄走的是昨天的版本。只要「规则、判定、真人反馈、改规则」这个回路还在转，抄的人就慢一个循环。反过来说，这个回路一停，三个月后它就是又一份过时的手册：WCAG 的版本、CNNIC 的报告、GitHub 的星数都会变。</p>
+        </div>
+
+        <h3>6. 只为赚钱还是创造价值？最坏结果是什么？不愿面对的坏消息？</h3>
+        <div class="prose">
+          <p>价值是实的：让一个设计师在十分钟内知道适老化到底改什么，而且每条都能查。钱是间接的，它是作品集里一个有证据、能跑、可验证的案例。</p>
+          <p>最坏结果有两个：没人看；或者哪个数字引错了被懂行的人指出。两个都能接受，前者损失几天，后者在出处页公开更正。</p>
+          <p>不愿面对的坏消息：</p>
+          <ul class="dots-list">
+            <li>整本手册没有一个 60 岁以上的人看过。给老人做的手册没有老人参与，这是结构性的缺陷。</li>
+            <li>里面所有「适老版」界面都是虚构的社区医院 App，没有一个来自真实产品。</li>
+            <li>首页在手机上有将近三万像素高，对老人并不友好。它的读者其实是设计师，所以「本站适老」更多是一种姿态。</li>
+            <li>模拟器的参数是示意值，离开上下文容易被当成医学事实传播。</li>
+          </ul>
+          <p>沉没成本：之前做的旧站 <code>age-friendly-design-site</code> 就是。不覆盖它，也不维护它。</p>
+        </div>
+
+        <h3>7. 先砍哪三成？驱动力是什么？出了事怎么处理？</h3>
+        <div class="prose">
+          <p>砍：榜单默认只显示用到的 16 个仓库；31 条分省数据折叠起来；国际组织只留一条；工作台只试跑前三名，不把二十个都装一遍。</p>
+          <p>驱动力是把一件事弄清楚，并且让别人能验证。其次是转型需要作品。</p>
+          <p>出事的处理：数据或条款出错，二十四小时内在出处页公开更正并写明改了什么；有人指出无障碍问题，同样处理；真人测试推翻了模拟器，就改参数并写明是几位老人测出来之后调的。</p>
+        </div>
+        <div class="callout" id="conclusion">
+          <p><b>结论与行动。</b>本周做三件事。找三位 60 岁以上的真人，各做二十分钟的任务测试：找到怎么挂号、把字调大、关掉一个弹窗，录屏并记下卡在哪。把规范里的十几个维度写成机器能读的规则，做一个对着页面跑的检查脚本，先查本站。实测三个真实 App 的长辈模式，量字号、按钮、广告和验证码，做成「真实产品体检」一节。第三件是现在最大的缺口。</p>
+        </div>
+      </div>
+
+      <div class="stack" id="models">
+        <h2>二十个思维模型，逐个核过</h2>
+        <p class="prose">每个模型问一句它最擅长问的话，看在这个站上能查出什么。查不出问题的也照实写。另补了两个：一个是度量被当成目标之后会失灵，一个是证据要分级。</p>
+        <div class="table-wrap">
+          <table class="data-table table--models">
+            <caption class="visually-hidden">思维模型核对本站的结论</caption>
+            <thead><tr><th scope="col">模型</th><th scope="col">它问什么</th><th scope="col">在这个站上查出了什么</th><th scope="col">怎么处理的</th></tr></thead>
+            <tbody>
+              <tr><td>第一性原理</td><td>每条结论能不能回到不可推翻的事实？</td><td>规则都能回到原文。模拟器的系数不能，它是编的示意值。苹果那一列依据的是第三方整理版。</td><td>首屏写明「示意模型，不能代替真人测试」。苹果一列标「部分核验」。</td></tr>
+              <tr><td>系统思维</td><td>有没有反馈回路？</td><td>只有「手册到读者」的单向传递，读者的结果回不来。</td><td>页尾加「下一步」和报错入口。这是目前最大的结构缺口。</td></tr>
+              <tr><td>概率思维</td><td>哪里有不确定性，说出来没有？</td><td>「点中概率」是全站唯一把不确定性摆到明面上的地方。但趋势图把 2010 和 2020 之间画成了直线，暗示匀速，其实中间没有数据。</td><td>那一段改成点线，下面也不铺面积。</td></tr>
+              <tr><td>复利思维</td><td>哪些工作会滚动变大？</td><td>手册是一次性的。会复利的是规则集、判定器和真人数据。</td><td>见上面的结论与行动。</td></tr>
+              <tr><td>逆向思维</td><td>怎么把它搞砸？</td><td>七种搞砸法：做成儿童版的审美、引错数字、没有出处、模拟器被当成医学事实、页面太长、外链失效、国内打不开托管站。</td><td>前五种已处理。外链失效靠站内保留引文兜底。最后一种写进风险清单。</td></tr>
+              <tr><td>二阶思维</td><td>改动的下一层后果是什么？</td><td>「大字模式」打开后，文字变大了，但手机模型和视频不会跟着变大，表格要滚得更远。</td><td>接受。手机模型是被观察的对象，不该跟着变。在开关旁边补一句说明。</td></tr>
+              <tr><td>机会成本</td><td>这些时间本来能做什么？</td><td>做这个站的一天，本来可以做三个 HMI 案例里的一个，或者投十份简历。</td><td>对求职主线来说它是加分项，不是主线。限时，不追加。</td></tr>
+              <tr><td>边际思维</td><td>再加一个还值不值？</td><td>第五十一个仓库、第十四行标准、第十一个坑，边际收益都很低了。</td><td>停在这里。</td></tr>
+              <tr><td>均值回归</td><td>极端值会不会回到常态？</td><td>近两年占比每年涨一个点，高于前十年平均每年零点五四个点。这是六十年代出生的人集中跨过六十岁，不是会回归的异常。但也不能把这两年的斜率直接画到 2035 年。</td><td>图上不加预测线。</td></tr>
+              <tr><td>帕累托法则</td><td>哪一小部分带来大部分结果？</td><td>十三个维度里，字号、点击目标、对比度、广告、验证码这五项，对应坑清单的前六条。</td><td>在坑清单开头点明「先改这五项」。</td></tr>
+              <tr><td>奥卡姆剃刀</td><td>有没有多余的假设？</td><td>技术上没有：零依赖，零构建。但有一个没验证的假设：「适老化对找工作有用」。</td><td>写进风险清单，用真实回复率检验。</td></tr>
+              <tr><td>证实偏差</td><td>反证在哪？</td><td>我倾向相信适老化是机会。反证是：GitHub 上几乎没人做，这既可以是蓝海，也可以是没需求的信号。</td><td>记入风险清单。没有回避。</td></tr>
+              <tr><td>认知偏误清单</td><td>锚定、可得性、禀赋效应，中了吗？</td><td>三个都中了。锚定：旧站里写的是「3.1 亿」，那是 2024 年末的数，最新的是 3.23 亿。可得性：容易核到的工信部文件成了主角，难核的国际数据被省掉了。禀赋效应：舍不得动十月份的旧站。</td><td>数字全部重核。省掉的部分在出处页列明。旧站不覆盖，也不再维护。</td></tr>
+              <tr><td>峰终定律</td><td>最高点和结尾是什么？</td><td>最高点是首屏的模拟器和「戴上老花镜看坑」。结尾是体检分数，太平。</td><td>把「下一步做什么」放到最后。</td></tr>
+              <tr><td>福格行为模型</td><td>动机、能力、触发，凑齐了吗？</td><td>想让读者做的事是「回去改自己的界面，再找三个人测」。动机和能力都有，缺触发。</td><td>末尾加一段明确的下一步。</td></tr>
+              <tr><td>地图不等于疆域</td><td>把模型当成事实了吗？</td><td>模拟器是地图，老人的真实体验是疆域。标准也是地图：达到 AA 不等于老人够用。</td><td>两处都写了提醒。</td></tr>
+              <tr><td>能力圈</td><td>哪些是我真不懂的？</td><td>视力参数属于医学，法规适用性属于法律，老人的生活语境我没有第一手经验。</td><td>这三处全部标「示意」「未核验」或者只引原文。</td></tr>
+              <tr><td>囚徒困境</td><td>个体理性会不会带来集体的坏结果？</td><td>如果每个 App 都把长辈版做成砍功能的版本再塞广告，单独做干净的那一个会少赚钱。这正是需要一份监管规范的原因。</td><td>讲清「行业为什么会集体做坏」，而不是只点名某一个产品。</td></tr>
+              <tr><td>代理问题</td><td>被考核的人，目标和委托人一致吗？</td><td>评测六十分合格是代理指标，老人能用才是目标。两者会脱节。</td><td>标准一节加一句提醒：评测合格不等于好用。</td></tr>
+              <tr><td>反脆弱</td><td>波动来了，会坏还是会变强？</td><td>静态、零依赖、带出处：标准更新或数据变化时，错了会被指出，公开更正之后站更可靠。脆弱点是外链和托管站的可访问性。</td><td>站内保留引文。托管问题写进风险清单。</td></tr>
+              <tr><td>补：度量失灵</td><td>指标一旦成为目标，还是好指标吗？</td><td>和代理问题是同一件事的另一面。「通过 axe 检查」也可以被刷：把演示区标成对读屏软件隐藏就能做到零违规。</td><td>体检报告里写明哪些是自动检查不覆盖的，另附人工复核项。</td></tr>
+              <tr><td>补：证据分级</td><td>这条结论离原始出处有几手？</td><td>有的来自原文，有的来自转载，有的只有搜索摘要。</td><td>出处页给每一条标「已核验原文」或「部分核验」，没核到的单独列出。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stack" id="risks">
+        <h2>风险清单</h2>
+        <p class="prose">前二十条从一个正在从游戏交互转向 HMI 的设计师会遇到的坑改写过来，落在这本手册和这条求职主线上。每条都配一个能当场做的检查。最后三条是这次做站时新踩到的。</p>
+        <ol class="rule-list">
+          <li><b>1. 信息过载，光分析不动手</b><div>这次检索了九十多个设计仓库、六十多个工作台、几十份文件，差点做成资料大全。<br><b>解法：</b>每条信息必须回答「所以我改界面的哪一处」，答不上来的不进站。<br><b>检查：</b>每一节的结尾能不能说出一个具体动作。</div></li>
+          <li><b>2. 完美主义</b><div>想等所有数据核完再上线。<br><b>解法：</b>第一版当天上线，没核到的格子直接写「没核到」，之后按轮次改。<br><b>检查：</b>现在有没有一个能打开的线上版本。</div></li>
+          <li><b>3. 方向选择的过度分析</b><div>反复比较适老化、HMI、游戏哪条路更好。<br><b>解法：</b>不再比了。成都和重庆各投五到八个岗位，用真实回复率决定重心。<br><b>检查：</b>本周两边各投了几个。</div></li>
+          <li><b>4. 期望锚得太高</b><div>指望这个站直接带来收入或理想的岗位。<br><b>解法：</b>分两层。第一层是「能进面试的作品」，第二层是「能卖出去的适老化评审服务」。先保第一层。<br><b>检查：</b>有没有拿到第一个面试，或者第一单付费评审。</div></li>
+          <li><b>5. 被游戏经验绑住</b><div>介绍里先讲「我是做游戏的」。<br><b>解法：</b>先讲能解决什么问题。游戏经验只放在能直接迁移的地方：动效的手感、反馈、状态切换。<br><b>检查：</b>首屏标题里有没有「游戏」两个字。</div></li>
+          <li><b>6. 全有或全无</b><div>觉得进不了理想的车企 HMI 岗位就是失败。<br><b>解法：</b>接受中间态。供应商岗、车载相关的外包、游戏公司里的车载项目、无障碍外包，都算。<br><b>检查：</b>本周有没有投「不理想」的岗位。</div></li>
+          <li><b>7. 工具跳跃</b><div>二十个工作台都想装来试试。<br><b>解法：</b>只试跑前三名。这台机器的内存和磁盘也撑不住更多。<br><b>检查：</b>「以后再看」清单在不在，还在不在变长。</div></li>
+          <li><b>8. 确认偏误</b><div>只看见支持「适老化是机会」的证据。<br><b>解法：</b>每次看数据，强制记一条对自己不利的。比如 GitHub 上几乎没人做这件事，比如国内直连托管站不稳。<br><b>检查：</b>这份清单里让自己不舒服的有几条。</div></li>
+          <li><b>9. 精力分散</b><div>同时开太多项目。<br><b>解法：</b>主线只有一个：HMI 作品集案例。这本手册是其中一个案例的证据附件，限时完成。<br><b>检查：</b>别的项目这周有没有提交。</div></li>
+          <li><b>10. 靠感觉判断准备程度</b><div>觉得「内容还不够全」。<br><b>解法：</b>用「几位真人看过」替代「内容完整度」。<br><b>检查：</b>有没有三位以上 60 岁的人真的用过。</div></li>
+          <li><b>11. 年龄焦虑放大</b><div>用「是不是已经晚了」衡量自己。<br><b>解法：</b>以九十天为单位看进展：投递数、面试数、完成的案例数。<br><b>检查：</b>九十天的目标能不能用一句话说出来。</div></li>
+          <li><b>12. 低估量产和组织流程</b><div>作品集里只讲会什么工具。<br><b>解法：</b>主动写约束条件：硬件、跨部门、版本迭代。在这本手册里对应的是「评测合格不等于好用」。<br><b>检查：</b>案例里有没有一段写「落地时会卡在哪」。</div></li>
+          <li><b>13. 怕错过新方向</b><div>一出现新工具就想换。<br><b>解法：</b>先问「它比当前主线更优先吗」。不是，就记下来，下周再看。<br><b>检查：</b>新想法有没有改变本周的优先级。</div></li>
+          <li><b>14. 只做看得见的进度</b><div>只做能马上出结果的事。<br><b>解法：</b>每天留一个看不见的动作：写一条交互说明，复盘一次面试。<br><b>检查：</b>今天有没有这样一条。</div></li>
+          <li><b>15. 自我叙事固化</b><div>把标题写成「一个游戏设计师的适老化尝试」。<br><b>解法：</b>改成问题导向。这本手册的标题是「先调到 72 岁，再看你做的页面」。<br><b>检查：</b>介绍里是不是还在讲转行。</div></li>
+          <li><b>16. 把逃避包装成准备</b><div>还想再改一版再发。<br><b>解法：</b>定硬指标：三个案例加一份简历，等于可以开始投。对这本手册：有出处、自动检查零违规、线上能打开，等于可发。<br><b>检查：</b>达标之后是不是当天就发了。</div></li>
+          <li><b>17. 比较对象错位</b><div>拿自己和车企里做了几年的设计师比，和大厂的规范文档比。<br><b>解法：</b>对标同样从游戏或互联网转过来的人，对标个人做的证据型站点。<br><b>检查：</b>最近一次自我怀疑，比的是什么。</div></li>
+          <li><b>18. 高估 AI</b><div>这次的实例：AI 凭记忆写错过文号，把「工信部信管〔2020〕200号」写成了「信管函〔2020〕307号」，还把 CNNIC 的报告写成了当时并不存在的第 58 期；本站第一版的对比度计算器取错了色值，白字配品牌蓝算出 16.36，实际是 4.70。<br><b>解法：</b>AI 产出必须标「AI 辅助，人工核验」。每个数字都要能回答「谁核的、什么时候核的」。<br><b>检查：</b>随机挑三个数字，能不能追到原文。</div></li>
+          <li><b>19. 目标漂移</b><div>做着做着变成了做网站，忘了它是为了什么。<br><b>解法：</b>把唯一优先级写成一句话：这个月完成并投递三个 HMI 案例。<br><b>检查：</b>今天做的事，能不能挂到这句话上。</div></li>
+          <li><b>20. 负面自我对话的循环</b><div>「还没准备好」。<br><b>解法：</b>一出现这个念头，立刻做一个最小的动作：发一个岗位，改一页案例，找一个人测。<br><b>检查：</b>今天有没有发出一个岗位或者一条消息。</div></li>
+          <li><b>21. 新踩的：机器资源</b><div>第一轮同时派了六个研究组，进程被系统杀掉，一个字都没存下来。<br><b>解法：</b>后台任务同时最多两个，每完成一项立刻写盘。<br><b>检查：</b>开始前看一眼内存和磁盘的余量。</div></li>
+          <li><b>22. 新踩的：证据过期</b><div>星数、报告、标准的版本号都会变。<br><b>解法：</b>每处标核验日期，数据和榜单都由脚本生成，可以重跑。<br><b>检查：</b>出处页的日期距今多久。</div></li>
+          <li><b>23. 新踩的：合规</b><div>政府文件的原文、别人的照片、真实产品的截图，都可能用错。<br><b>解法：</b>政府文件只做带链接的少量引用；照片用允许商用的许可并署名；演示界面全部虚构，不影射真实产品。<br><b>检查：</b>出处页的「照片与视频」一节。</div></li>
+        </ol>
+      </div>
+
+      <div class="stack" id="rounds">
+        <h2>五轮优化的修改记录</h2>
+        <p class="prose">每一轮的做法一样：先列编号的问题，再改，再复查。查出什么、改了什么，都记在下面。上线前的自查算第 0 轮。</p>
+        <!-- ROUNDS:TODO -->
+        <p class="prose">记录在上线之后补入。</p>
+      </div>
+
+      <div class="stack" id="hundred">
+        <h2>「提升一百倍」这件事，先量再说</h2>
+        <!-- HUNDRED:TODO -->
+        <p class="prose">分析在上线之后补入。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap">
+      <div class="footer__cols">
+        <div>
+          <h2>适老化产品手册</h2>
+          <p>一本有出处的手册。每个结论后面都跟着来源，每个演示都能亲手调。没核实的地方会直接写“没核实”。</p>
+        </div>
+        <div>
+          <h2>本页</h2>
+          <ul>
+            <li><a href="index.html#lens">老花镜</a></li>
+            <li><a href="index.html#contrast">算对比度</a></li>
+            <li><a href="index.html#data">数据</a></li>
+            <li><a href="index.html#standards">标准对照</a></li>
+            <li><a href="index.html#pitfalls">十个坑</a></li>
+            <li><a href="index.html#github">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>研究</h2>
+          <ul>
+            <li><a href="workflow.html">20 个自动化工作台</a></li>
+            <li><a href="audit.html">七问与思维模型</a></li>
+            <li><a href="sources.html">全部出处</a></li>
+            <li><a href="index.html#health">体检报告</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>仓库</h2>
+          <ul>
+            <li><a href="https://github.com/wulinjun007/age-friendly-atlas">在 GitHub 上查看</a></li>
+            <li><a href="https://github.com/wulinjun007/age-friendly-atlas/blob/main/DESIGN.md">DESIGN.md</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p>文字与自制图表以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" rel="noopener">CC BY 4.0</a> 共享；代码以 MIT 许可发布。照片与第三方截图归原作者，见出处页。</p>
+        <p>最后核对：2026 年 12 月 13 日</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

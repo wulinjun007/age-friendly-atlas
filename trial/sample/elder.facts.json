@@ -1,0 +1,292 @@
+{
+ "devicePt": 390,
+ "scale": 1.383,
+ "rows": [
+  {
+   "part": "app__back",
+   "text": "‹",
+   "sizePt": 55,
+   "weight": "300",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "boxPt": [
+    80,
+    75
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__bar",
+   "text": "幸福社区医院",
+   "sizePt": 29,
+   "weight": "600",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__greet",
+   "text": "上午好，王阿姨",
+   "sizePt": 26,
+   "weight": "600",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__greet",
+   "text": "今天要做哪件事？",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(58, 58, 60)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 11.35,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__big",
+   "text": "预约挂号",
+   "sizePt": 25,
+   "weight": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(0, 113, 227)",
+   "contrast": 4.7,
+   "boxPt": [
+    162,
+    147
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__big",
+   "text": "",
+   "sizePt": null,
+   "weight": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(0, 113, 227)",
+   "contrast": 4.7,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__big",
+   "text": "查报告",
+   "sizePt": 25,
+   "weight": "600",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(244, 244, 246)",
+   "contrast": 17.19,
+   "boxPt": [
+    162,
+    147
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__big",
+   "text": "",
+   "sizePt": null,
+   "weight": "600",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(244, 244, 246)",
+   "contrast": 17.19,
+   "boxPt": [
+    47,
+    47
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__voice",
+   "text": "按住说话，帮我挂号",
+   "sizePt": 26,
+   "weight": "600",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "boxPt": [
+    340,
+    80
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__voice",
+   "text": "",
+   "sizePt": null,
+   "weight": "600",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "boxPt": [
+    36,
+    36
+   ],
+   "target": false,
+   "icon": true
+  },
+  {
+   "part": "app__sec",
+   "text": "今天有号",
+   "sizePt": 25,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__sec",
+   "text": "共 18 位医生",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(58, 58, 60)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 11.35,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__ava",
+   "text": "王",
+   "sizePt": 30,
+   "weight": "600",
+   "color": "rgb(47, 98, 201)",
+   "bg": "rgb(227, 236, 255)",
+   "contrast": 4.77,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "王建国",
+   "sizePt": 26,
+   "weight": "600",
+   "color": "rgb(51, 51, 51)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 12.63,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "doc__meta",
+   "text": "主任医师 心血管内科，还剩 3 个号",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(58, 58, 60)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 11.35,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__btn",
+   "text": "预约",
+   "sizePt": 26,
+   "weight": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(0, 113, 227)",
+   "contrast": 4.7,
+   "boxPt": [
+    89,
+    66
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "首页",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "boxPt": [
+    130,
+    67
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "⌂",
+   "sizePt": 33,
+   "weight": "400",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "家人",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "boxPt": [
+    130,
+    67
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "♡",
+   "sizePt": 33,
+   "weight": "400",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "target": false,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "我的",
+   "sizePt": 25,
+   "weight": "400",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "boxPt": [
+    130,
+    67
+   ],
+   "target": true,
+   "icon": false
+  },
+  {
+   "part": "app__tabbar",
+   "text": "○",
+   "sizePt": 33,
+   "weight": "400",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgb(255, 255, 255)",
+   "contrast": 18.88,
+   "target": false,
+   "icon": false
+  }
+ ]
+}
