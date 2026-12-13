@@ -82,7 +82,9 @@ def n_rules(state, config):
         if r.get("contrast") is not None and r["contrast"] < 4.5:
             issues.append({"rule": "R3", "evidence": text or r["part"], "detail": f"对比度 {r['contrast']}:1 低于 4.5", "fix": "提高对比度到 4.5:1 以上"})
         if r.get("target") and r.get("boxPt") and (r["boxPt"][0] < 44 or r["boxPt"][1] < 44):
-            issues.append({"rule": "R4", "evidence": text or r["part"], "detail": f"可点区域 {r['boxPt'][0]}×{r['boxPt'][1]}pt", "fix": "至少 44×44，适老版 60×60"})
+            # 广告的关闭控件按 R5（关闭按钮）记，其余按 R4（点击区域）
+            rule = "R5" if r.get("part") == "app__skip" else "R4"
+            issues.append({"rule": rule, "evidence": text or r["part"], "detail": f"可点区域 {r['boxPt'][0]}×{r['boxPt'][1]}pt", "fix": "关闭按钮至少 44×44；主要按钮适老版 60×60"})
     if any("体检套餐" in (r.get("text") or "") for r in FACTS):
         issues.append({"rule": "R6", "evidence": "春季体检套餐 5 折起", "detail": "适老版出现促销广告", "fix": "删掉广告"})
     if not any("长辈版" in (r.get("text") or "") for r in FACTS):

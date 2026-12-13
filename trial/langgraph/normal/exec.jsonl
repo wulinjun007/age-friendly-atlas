@@ -1,8 +1,8 @@
-{"node": "load", "ms": 0, "t": "23:25:49", "rows": 42}
-{"node": "rules", "ms": 0, "t": "23:25:49", "found": 47}
-{"node": "model", "ms": 4802, "t": "23:25:53", "status": "ok", "kept": 40}
-{"node": "score", "ms": 0, "t": "23:25:53", "recall": 0.9}
-{"node": "human", "ms": 0, "t": "23:25:53", "waiting": true, "recall": 0.9}
-{"node": "human", "ms": 0, "t": "23:25:53", "waiting": true, "recall": 0.9}
-{"node": "human", "ms": 0, "t": "23:25:53", "decision": "approve"}
-{"node": "export", "ms": 0, "t": "23:25:53"}
+{"node": "load", "ms": 0, "t": "23:27:29", "rows": 42}
+{"node": "rules", "ms": 0, "t": "23:27:29", "found": 47}
+{"node": "model", "ms": 937, "t": "23:27:30", "status": "ok", "kept": 40}
+{"node": "score", "ms": 0, "t": "23:27:30", "recall": 1.0}
+{"node": "human", "ms": 0, "t": "23:27:30", "waiting": true, "recall": 1.0}
+{"node": "human", "ms": 0, "t": "23:27:30", "waiting": true, "recall": 1.0}
+{"node": "human", "ms": 0, "t": "23:27:30", "decision": "approve"}
+{"node": "export", "ms": 0, "t": "23:27:30"}

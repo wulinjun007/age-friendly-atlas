@@ -175,7 +175,7 @@
             <caption>三个场景的节点执行次数（tools/trial/langgraph_resume.py，2026-12-13）</caption>
             <thead><tr><th scope="col">场景</th><th scope="col" class="num">读样本</th><th scope="col" class="num">查条款</th><th scope="col" class="num">调模型</th><th scope="col" class="num">人工</th><th scope="col" class="num">改单条</th><th scope="col" class="num">导出</th><th scope="col" class="trial-note">结果</th></tr></thead>
             <tbody>
-              <tr><td>正常执行</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td class="trial-note">4.8 秒跑完，召回 9 / 10</td></tr>
+              <tr><td>正常执行</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td class="trial-note">首次 4.8 秒（含加载），复跑 0.95 秒；召回 10 / 10</td></tr>
               <tr><td>模型超时</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td class="trial-note">第一次抛超时，半成品留 40 字；续跑只重跑调模型</td></tr>
               <tr><td>人工退回</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="trial-note">只重写被退回的第 3 条，v2 与 v1 并存</td></tr>
             </tbody>
@@ -183,7 +183,7 @@
         </div>
         <div class="prose">
           <p><b>「已完成的步骤不重跑」成立了：</b>超时之后，读样本和查条款都还是 1 次，重跑的只有失败的调模型。人工退回之后，模型也只调了 1 次，另开一个「改单条」节点只重写被退回的那一条。</p>
-          <p><b>召回 9 / 10，过了通过标准（≥8）。</b>但要看清这 9 个是怎么来的：全是确定性规则算出来的，不是模型判的。规则吐出 47 条原始发现，得先归并成 9 类——<b>去重比检测难</b>，这一步现在是手工规则，换一张界面就可能要改。</p>
+          <p><b>召回 10 / 10，过了通过标准（≥8）。</b>但要看清这 10 个是怎么来的：全是确定性规则算出来的，不是模型判的。规则吐出 47 条原始发现，得先归并成 10 类——<b>去重比检测难</b>，这一步现在是手工规则，换一张界面就可能要改。第一次跑还漏了一个：广告的关闭控件被记成了「点击区域」而不是「关闭按钮」，改了归类才补上。</p>
           <p><b>一个跑出来才看见的坑：</b>人工节点在恢复时被重放了两次（日志里两条 waiting）。LangGraph 的 interrupt 是从节点开头重放的，所以节点里 <code>interrupt()</code> 之前不能放有副作用的事，否则恢复一次就多做一次。这条不在文档首页，是日志里数出来的。</p>
           <p><b>这一跑没覆盖的：</b>跑的是事实表，不是截图；视觉提取那一步没验（本机内存不够加载视觉模型）。所以它证明的是「回路成立」，不是「整条流水线成立」。</p>
         </div>
