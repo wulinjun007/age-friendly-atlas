@@ -856,3 +856,11 @@ h4 { font-size: 21px; line-height: 1.3; }
 .table--verify th:nth-child(4), .table--verify td:nth-child(4) { width: 180px; }
 .table--verify th:nth-child(5), .table--verify td:nth-child(5) { width: 210px; }
 .table--verify th:nth-child(6), .table--verify td:nth-child(6) { width: 200px; }
+
+/* 八列的试跑表：给结果列留出宽度，避免数字和结论黏在一起 */
+.table--lg { min-width: 1000px; }
+.table--lg th, .table--lg td { padding-inline: 12px; }
+.table--lg th:last-child, .table--lg td:last-child { min-width: 280px; }
+
+/* 试跑表最后一列是说明文字，左对齐并留出间距 */
+.table--lg .trial-note { text-align: left; padding-left: 24px; min-width: 300px; }

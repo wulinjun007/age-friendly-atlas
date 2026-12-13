@@ -171,13 +171,13 @@
           <p>装了 <code>langgraph 1.3.3</code> 加 SQLite 检查点，把六步写成节点：读样本、查条款、调模型、打分、人工审核、导出。模型走本机 Ollama（<code>qwen3:4b</code>）。下表是每个节点<b>实际执行了几次</b>，从运行日志里数出来的，不是设计意图。</p>
         </div>
         <div class="table-wrap">
-          <table class="data-table table--trial">
+          <table class="data-table table--trial table--lg">
             <caption>三个场景的节点执行次数（tools/trial/langgraph_resume.py，2026-12-13）</caption>
-            <thead><tr><th scope="col">场景</th><th scope="col" class="num">读样本</th><th scope="col" class="num">查条款</th><th scope="col" class="num">调模型</th><th scope="col" class="num">打分</th><th scope="col" class="num">人工</th><th scope="col" class="num">改单条</th><th scope="col" class="num">导出</th><th scope="col">结果</th></tr></thead>
+            <thead><tr><th scope="col">场景</th><th scope="col" class="num">读样本</th><th scope="col" class="num">查条款</th><th scope="col" class="num">调模型</th><th scope="col" class="num">人工</th><th scope="col" class="num">改单条</th><th scope="col" class="num">导出</th><th scope="col" class="trial-note">结果</th></tr></thead>
             <tbody>
-              <tr><td>正常执行</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td>4.8 秒跑完；召回 9 / 10</td></tr>
-              <tr><td>模型超时</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td>第一次抛超时，半成品留 40 字；续跑只重跑调模型</td></tr>
-              <tr><td>人工退回</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td>只重写被退回的第 3 条，v2 与 v1 并存</td></tr>
+              <tr><td>正常执行</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td class="trial-note">4.8 秒跑完，召回 9 / 10</td></tr>
+              <tr><td>模型超时</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td class="trial-note">第一次抛超时，半成品留 40 字；续跑只重跑调模型</td></tr>
+              <tr><td>人工退回</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="trial-note">只重写被退回的第 3 条，v2 与 v1 并存</td></tr>
             </tbody>
           </table>
         </div>
