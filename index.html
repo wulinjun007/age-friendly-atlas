@@ -210,6 +210,28 @@
           <p>WCAG 的 AA 门槛 4.5:1，是按“大约 80 岁老人的典型视力（20/40）”定的；AAA 的 7:1 对应 20/80。这是 W3C 在 1.4.3 的说明文档里自己写的。所以对老年用户，AA 只是及格线。<sup class="cite"><a href="sources.html#s14">14</a></sup></p>
           <p>还有一句得说在前面：评测 60 分算合格，不等于老人真的会用。评测查的是规定的事有没有做，用起来顺不顺，得找人试。<sup class="cite"><a href="sources.html#s7">7</a></sup></p>
         </div>
+        <div class="stack" id="research">
+          <h3>标准之外，研究怎么说</h3>
+          <p class="prose">标准定的是下限。下限之上还有几件事，是实验和论文里测出来、而标准里不会写的。四条，都只读到摘要，全文没读。</p>
+          <dl class="evidence">
+            <div>
+              <dt>字号不是越大越好，是有个拐点</dt>
+              <dd>32 名 65 岁以上的受试者做同一组触屏操作，字号 22pt 时，老年组的速度和准确率和 18–35 岁组没有差别；10pt 时差距最大。<b>18pt 是底线，22pt 才接近无差别。</b><a href="sources.html#s20">出处</a></dd>
+            </div>
+            <div>
+              <dt>点得准不准，年龄比用机经验更关键</dt>
+              <dd>135 名老年人的点按测试里，预测表现的是年龄，不是用智能设备的年头；80 岁以上的人动作差异明显更大。所以「用久了就熟了」不能当设计前提。<a href="sources.html#s21">出处</a></dd>
+            </div>
+            <div>
+              <dt>导航一复杂，认知负荷就上去了</dt>
+              <dd>285 名社区老人加 25 人可用性实验：导航复杂度显著推高认知负荷。同一份研究里还有一句值得记住——对老人来说，<b>建立控制感常常比操作快更重要</b>。<a href="sources.html#s22">出处</a></dd>
+            </div>
+            <div>
+              <dt>一个和直觉相反的结论：动效引起的眩晕，年轻人更明显</dt>
+              <dd>合并四项研究、336 人（237 名年轻人、99 名老年人），视觉诱发眩晕在年轻人里反而更多。这和「老人更怕动效」的常见说法相反。<b>但它测的是 VR、游戏、影院那类强视觉刺激，不能推成「界面动效对老人无害」。</b>该停的还是要能停。<a href="sources.html#s23">出处</a></dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -272,7 +294,7 @@
           <p class="lead">时间不够，就先改第 1、3、4、5、6 条：字看得清、按钮点得中、弹窗关得掉、验证码过得去、第一屏没有广告。这五项，工信部的规范都写成了能逐条检查的硬要求。</p>
         </div>
         <div class="lens-toggle">
-          <button class="switch" type="button" role="switch" data-lens-toggle aria-checked="false">
+          <button class="switch" type="button" role="switch" data-lens-toggle aria-checked="false" aria-label="戴上老花镜看左边的版本">
             <span class="switch__track" aria-hidden="true"></span><span class="switch__label">戴上老花镜看左边的版本</span>
           </button>
           <p class="small">会按上面老花镜里调好的年龄，给左边的演示加上同样的模糊和发黄。</p>
@@ -402,6 +424,38 @@
       </div>
     </section>
 
+    <!-- 两个人一起用 -->
+    <section class="section section--alt" aria-labelledby="together-title">
+      <div class="wrap stack--lg">
+        <div class="section-head">
+          <h2 id="together-title">他们大多不是一个人在用</h2>
+          <p class="lead">这两张照片里，老人旁边都还有人：一个在身后看着，一个把手伸过来指着屏幕。界面设计里很少有位置留给这个人。</p>
+        </div>
+        <div class="grid grid--2">
+          <figure class="photo-card">
+            <picture>
+              <source type="image/avif" srcset="assets/img/helper-800.avif 800w, assets/img/helper-1400.avif 1400w" sizes="(max-width: 860px) 100vw, 46vw">
+              <source type="image/webp" srcset="assets/img/helper-800.webp 800w, assets/img/helper-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 46vw">
+              <img src="assets/img/helper-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="一位老人坐在椅子上看手机，另一个人站在身后，低头一起看屏幕">
+            </picture>
+            <figcaption>站在身后一起看的人，通常在替老人做判断：这个能不能点、那个是不是骗人的。照片：Unsplash 上的 knurpselknie<sup class="cite"><a href="sources.html#p1">1</a></sup></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <picture>
+              <source type="image/avif" srcset="assets/img/cap-man-560.avif 560w, assets/img/cap-man-900.avif 900w" sizes="(max-width: 860px) 100vw, 46vw">
+              <source type="image/webp" srcset="assets/img/cap-man-560.webp 560w, assets/img/cap-man-900.webp 900w" sizes="(max-width: 860px) 100vw, 46vw">
+              <img src="assets/img/cap-man-560.webp" width="560" height="560" loading="lazy" decoding="async" alt="一位戴鸭舌帽的老人举着手机看屏幕，手离脸很近">
+            </picture>
+            <figcaption>手机举到很近才看得清，是这个姿势最常见的原因。照片：Unsplash 上的 oldsoulframes<sup class="cite"><a href="sources.html#p2">2</a></sup></figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>把这件事算进设计里，会多出三个具体的入口：<b>远程协助</b>（对方能看见我的屏幕）、<b>亲情账户</b>（家人能替我办事，但每一步我都收到通知）、<b>把这一步发给家人</b>（分享的是当前任务，不是一张截图）。三个都比再加一层「教学模式」有用。</p>
+          <p>反面做法是把「家人代办」做成代填一切：老人不知道发生了什么，出了事也说不清。代办要留痕，而且每一步都要回到老人自己的手机上确认一次。</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 两段演示视频 -->
     <section class="section" id="videos" aria-labelledby="videos-title">
       <div class="wrap stack--lg">
@@ -411,13 +465,13 @@
         </div>
         <div class="grid grid--2">
           <figure class="videocard" data-video="eyes">
-            <video muted loop playsinline preload="none" poster="assets/media/eyes-poster.jpg" width="1280" height="720" aria-label="视频：同一块屏幕，30 岁和 72 岁看到的区别，以及换成适老版之后的样子">
+            <video muted loop playsinline preload="none" poster="assets/media/eyes-poster.webp" width="1280" height="720" aria-label="视频：同一块屏幕，30 岁和 72 岁看到的区别，以及换成适老版之后的样子">
               <source src="assets/media/eyes.mp4" type="video/mp4">
             </video>
             <div class="videocard__bar"><span class="videocard__cap">同一块屏幕，两双眼睛</span><button class="btn btn--sm" type="button" data-video-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>播放</button></div>
           </figure>
           <figure class="videocard" data-video="taps">
-            <video muted loop playsinline preload="none" poster="assets/media/taps-poster.jpg" width="1280" height="720" aria-label="视频：手抖 8 像素时，22、32、44、56 像素的按钮各点 40 次的结果">
+            <video muted loop playsinline preload="none" poster="assets/media/taps-poster.webp" width="1280" height="720" aria-label="视频：手抖 8 像素时，22、32、44、56 像素的按钮各点 40 次的结果">
               <source src="assets/media/taps.mp4" type="video/mp4">
             </video>
             <div class="videocard__bar"><span class="videocard__cap">手抖的时候，按钮要多大</span><button class="btn btn--sm" type="button" data-video-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>播放</button></div>

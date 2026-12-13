@@ -72,19 +72,32 @@
       <div class="stack" id="task">
         <h2>先把任务钉死</h2>
         <p class="prose">没有具体任务，排名就是比星数。这里选的样本任务和本站正文用的是同一件事：</p>
-        <div data-task></div>
+        <dl class="taskdef">
+          <div><dt>输入</dt><dd>一张去标识的界面截图（虚构的社区医院 App），加上一份规则集：工信部《App 适老化通用设计规范》里能机器判定的条款，加 WCAG 2.2 AA 的相关条目。</dd></div>
+          <div><dt>交付物</dt><dd>一份 JSON 问题清单（每条含条款号、截图上的证据、数值、改法），加一页 Markdown 报告（问题数、按条款分布、必须改的三条）。</dd></div>
+          <div><dt>通过标准</dt><dd>10 个预埋缺陷至少找出 8 个；编造不超过 2 条；JSON 能解析；中途超时或人工退回之后，已完成的步骤不重跑、产物还在。</dd></div>
+        </dl>
         <p class="prose small">样本是本页自己造的一张虚构界面截图，不含真实产品和个人信息。规则只取能机器判定的条款，判断不了的（比如「通俗易懂」）明确不测。</p>
       </div>
 
       <div class="stack" id="method">
         <h2>怎么找的，怎么排的</h2>
         <div class="prose">
-          <p><b>检索日期：</b>2026 年 12 月 13 日。<b>主查询：</b>中英文各五组，都是「主题 + 真实交付物 + 自动化动作」的组合，比如「local multi-agent desktop client」「模型网关 重试 回退」「agent workflow human in the loop」「workflow checkpoint resume」「LLM 客户端 本地模型 切换」。</p>
-          <p><b>纳入范围：</b>能在本机或自托管跑、能接本地模型、能管住多个模型或多个智能体、有运行追踪或恢复机制的项目。<b>排除：</b>纯云服务、已归档（AutoGen、Flowise、TaskWeaver）、只做提示词不执行的项目。</p>
-          <p><b>实际数量：</b>抓到 60 个候选仓库的元数据，通读 24 个的 README，最后按四项权重排名 20 个。合并掉的重复：<code>lobe-chat</code> 已并入 <code>lobehub</code>；<code>ThinkInAIXYZ/deep-chat</code> 与 <code>deepchat</code> 是同一个；<code>block/goose</code> 迁到 <code>aaif-goose/goose</code>；<code>deep-chat</code> 首次按旧路径 404，改用正确仓库名重取。</p>
-          <p><b>Stars 只做同分时的排序依据。</b>30k 星和 160k 星在「能不能接本地模型」这件事上没有区别。</p>
+          <p>动笔排名之前，先把口径写死，免得后面边排边改：</p>
         </div>
-        <div class="weights" data-weights></div>
+        <dl class="evidence method">
+          <div><dt>检索日期</dt><dd>2026 年 12 月 13 日。</dd></div>
+          <div><dt>主查询</dt><dd>中英文各五组，都是「主题 + 真实交付物 + 自动化动作」的组合，比如 <code>local multi-agent desktop client</code>、<code>模型网关 重试 回退</code>、<code>agent workflow human in the loop</code>、<code>workflow checkpoint resume</code>、<code>LLM 客户端 本地模型 切换</code>。</dd></div>
+          <div><dt>纳入范围</dt><dd>能在本机或自托管跑、能接本地模型、能管住多个模型或多个智能体、有运行追踪或恢复机制。排除纯云服务、已归档的（AutoGen、Flowise、TaskWeaver）、只做提示词不执行的项目。</dd></div>
+          <div><dt>实际数量</dt><dd>抓到 60 个候选仓库的元数据，通读 24 个的 README，最后按四项权重排名 20 个。合并掉的重复：<code>lobe-chat</code> 已并入 <code>lobehub</code>；<code>ThinkInAIXYZ/deep-chat</code> 与 <code>deepchat</code> 是同一个；<code>block/goose</code> 迁到 <code>aaif-goose/goose</code>；<code>deep-chat</code> 首次按旧路径 404，改用正确仓库名重取。</dd></div>
+          <div><dt>星数怎么用</dt><dd>只做同分时的排序依据。30k 星和 160k 星在「能不能接本地模型」这件事上没有区别。</dd></div>
+        </dl>
+        <div class="weights">
+          <div class="weight"><p class="weight__n">40</p><p class="weight__name">业务适配</p><p class="weight__note">六步里能原生覆盖几步，要不要写胶水</p></div>
+          <div class="weight"><p class="weight__n">30</p><p class="weight__name">本地与远程协同</p><p class="weight__note">本地模型、远程接口、两者怎么切</p></div>
+          <div class="weight"><p class="weight__n">20</p><p class="weight__name">运行追踪与恢复</p><p class="weight__note">能不能看见每一步、超时和退回之后能不能接着跑</p></div>
+          <div class="weight"><p class="weight__n">10</p><p class="weight__name">维护与许可</p><p class="weight__note">许可证、活跃度、装起来有多重</p></div>
+        </div>
       </div>
 
       <div class="stack" id="ranking">

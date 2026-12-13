@@ -140,7 +140,7 @@ function initStepper() {
     bar.innerHTML = path.steps.map((x, i) => `<button type="button" class="dot${i === step ? ' is-on' : ''}${i < step ? ' is-done' : ''}" data-step="${i}" data-n="${i + 1}" aria-label="第 ${i + 1} 步：${ESC(x.title)}" ${i === step ? 'aria-current="step"' : ''}></button>`).join('');
     panel.innerHTML = `<div class="stepcard">
       <p class="stepcard__n">第 ${step + 1} 步，共 ${path.steps.length} 步</p>
-      <h4>${ESC(s.title)}</h4>
+      <h3>${ESC(s.title)}</h3>
       <p class="stepcard__text">${ESC(s.text)}</p>
       <dl class="stepcard__kv">
         <div><dt>状态</dt><dd>${ESC(s.status)}</dd></div>

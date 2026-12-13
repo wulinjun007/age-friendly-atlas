@@ -202,7 +202,7 @@ export const PROJECTS = [
     quote: 'Router with retry/fallback logic across multiple deployments.',
     quoteUrl: 'https://github.com/BerriAI/litellm',
     cmd: 'pip install "litellm[proxy]"\nlitellm --model ollama/qwen3:4b --port 4000\n# 业务侧把 base_url 指到 http://127.0.0.1:4000',
-    status: '实测通过',
+    status: '源码或文档可见',
   },
   {
     id: 'windmill', name: 'Windmill', owner: 'windmill-labs', stars: 19083, license: '附条件的开源许可', version: 'v1.908.1',
