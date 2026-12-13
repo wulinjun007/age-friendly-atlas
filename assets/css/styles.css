@@ -846,3 +846,13 @@ h4 { font-size: 21px; line-height: 1.3; }
 .dots-list > li { list-style: disc; color: var(--ink-2); }
 .dots-list > li::marker { color: var(--ink-3); }
 .dots-list > li > b { color: var(--ink); }
+
+/* 验证表：六列，最后一列是失效条件 */
+.table--verify { min-width: 1084px; table-layout: fixed; }
+.table--verify th, .table--verify td { vertical-align: top; font-size: 14.5px; line-height: 1.55; padding-inline: 10px; }
+.table--verify th:nth-child(1), .table--verify td:nth-child(1) { width: 120px; }
+.table--verify th:nth-child(2), .table--verify td:nth-child(2) { width: 146px; }
+.table--verify th:nth-child(3), .table--verify td:nth-child(3) { width: 240px; }
+.table--verify th:nth-child(4), .table--verify td:nth-child(4) { width: 180px; }
+.table--verify th:nth-child(5), .table--verify td:nth-child(5) { width: 210px; }
+.table--verify th:nth-child(6), .table--verify td:nth-child(6) { width: 200px; }
