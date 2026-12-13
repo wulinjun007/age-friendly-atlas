@@ -158,14 +158,18 @@
 
         <h3>网关：本地和远程怎么切</h3>
         <div class="prose" id="gw">
-          <p>在隔离的 Python 环境里装了 LiteLLM 代理，让它把请求转给本机 Ollama，再故意把首选模型写错，看它会不会按配置回退。结果和日志写在这段下面。</p>
-          <!-- GATEWAY:TODO -->
+          <p>这一项真的跑了。在 Python 3.12 的隔离环境里装 LiteLLM 代理，配两个模型名：<code>reviewer-remote</code> 指向 OpenAI 兼容接口，key 故意写成无效的；<code>reviewer-local</code> 指向本机 Ollama 的 <code>qwen3:4b</code>。回退规则是 <code>reviewer-remote → reviewer-local</code>。</p>
+          <p><b>结果：</b>请求返回 HTTP 200，耗时 12.06 秒，响应里 <code>model</code> 是 <code>ollama/qwen3:4b</code>，代理日志先记 <code>AuthenticationError</code>（401），再记回退。也就是说，远程不可用时它确实改走了本地，业务代码只改了一个模型名。</p>
+          <p><b>第一次配错了。</b>一开始把回退写成 <code>reviewer → reviewer</code>，同一个模型名内部回退，结果它回到同一个坏部署，仍然 401。回退目标必须写成<b>另一个模型名</b>。这条是踩出来的，不是读文档读出来的。</p>
+          <p><b>第二个发现：</b>兜底成功不等于结果可用。网关不会替你关思考模式，40 个 token 的预算全被内部推理吃掉，正文是空的。这和前面基线第一次失败的原因一模一样。</p>
+          <p><b>结论：</b>「本地优先、远程兜底」在网关这一层是配置问题，几行 YAML 就够；但「兜底之后结果对不对」不在网关的职责里，得靠后面的校验。</p>
         </div>
 
         <h3>前三名为什么没有装</h3>
         <div class="prose">
           <p>直说：这台机器装不动。<b>Dify</b> 要 Docker Compose 起 Postgres、Redis 和向量库，本机没有 Docker，磁盘也只剩十几 GB；<b>LangGraph</b> 和 <b>Paperclip</b> 都能装，但要跑完整流程得再接一个能判图的模型——24GB 内存里现在只剩几百 MB 可用，加载 6GB 的视觉模型会把正在用的其他程序挤掉。</p>
           <p>所以这三项标的是「源码或文档可见」，不是「实测通过」。要复现，按各项目卡片里的命令走，另备一台内存 32GB 以上、装了 Docker 的机器。这一步没做，就不说它好用。</p>
+          <p>20 个里真跑过的只有一个：LiteLLM。它证明的是「远程挂了能回退到本地」这一件事，不代表整条评审流程能跑通。</p>
         </div>
       </div>
 

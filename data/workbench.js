@@ -196,13 +196,13 @@ export const PROJECTS = [
     borrow: '重试和回退写在网关里，业务代码就不用关心「这次用哪个模型」。换模型只改配置。',
     flow: [
       { t: '业务请求', s: 'OpenAI 格式', lane: 1 }, { t: '网关路由', s: '重试/回退', lane: 1 },
-      { t: '本地 Ollama', s: '首选', lane: 0 }, { t: '远程供应商', s: '备选', lane: 2 },
+      { t: '本地 Ollama', s: '兜底', lane: 0 }, { t: '远程供应商', s: '首选', lane: 2 },
       { t: '用量与日志', s: '统一记', lane: 1 },
     ],
     quote: 'Router with retry/fallback logic across multiple deployments.',
     quoteUrl: 'https://github.com/BerriAI/litellm',
-    cmd: 'pip install "litellm[proxy]"\nlitellm --model ollama/qwen3:4b --port 4000\n# 业务侧把 base_url 指到 http://127.0.0.1:4000',
-    status: '源码或文档可见',
+    cmd: 'uv venv --python 3.12 && uv pip install "litellm[proxy]"\nlitellm --config config.yaml --port 4010\n# config.yaml 里写两个 model_name，fallbacks 指向另一个名字',
+    status: '实测通过',
   },
   {
     id: 'windmill', name: 'Windmill', owner: 'windmill-labs', stars: 19083, license: '附条件的开源许可', version: 'v1.908.1',

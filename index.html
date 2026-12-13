@@ -431,8 +431,8 @@
           <h2 id="together-title">他们大多不是一个人在用</h2>
           <p class="lead">这两张照片里，老人旁边都还有人：一个在身后看着，一个把手伸过来指着屏幕。界面设计里很少有位置留给这个人。</p>
         </div>
-        <div class="grid grid--2">
-          <figure class="photo-card">
+        <div class="photo-pair">
+          <figure class="photo-card photo-card--land">
             <picture>
               <source type="image/avif" srcset="assets/img/helper-800.avif 800w, assets/img/helper-1400.avif 1400w" sizes="(max-width: 860px) 100vw, 46vw">
               <source type="image/webp" srcset="assets/img/helper-800.webp 800w, assets/img/helper-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 46vw">
@@ -440,13 +440,13 @@
             </picture>
             <figcaption>站在身后一起看的人，通常在替老人做判断：这个能不能点、那个是不是骗人的。照片：Unsplash 上的 knurpselknie<sup class="cite"><a href="sources.html#p1">1</a></sup></figcaption>
           </figure>
-          <figure class="photo-card">
+          <figure class="photo-card photo-card--port">
             <picture>
-              <source type="image/avif" srcset="assets/img/cap-man-560.avif 560w, assets/img/cap-man-900.avif 900w" sizes="(max-width: 860px) 100vw, 46vw">
-              <source type="image/webp" srcset="assets/img/cap-man-560.webp 560w, assets/img/cap-man-900.webp 900w" sizes="(max-width: 860px) 100vw, 46vw">
-              <img src="assets/img/cap-man-560.webp" width="560" height="560" loading="lazy" decoding="async" alt="一位戴鸭舌帽的老人举着手机看屏幕，手离脸很近">
+              <source type="image/avif" srcset="assets/img/cap-man-560.avif 560w, assets/img/cap-man-900.avif 900w" sizes="(max-width: 860px) 100vw, 34vw">
+              <source type="image/webp" srcset="assets/img/cap-man-560.webp 560w, assets/img/cap-man-900.webp 900w" sizes="(max-width: 860px) 100vw, 34vw">
+              <img src="assets/img/cap-man-900.webp" width="900" height="1081" loading="lazy" decoding="async" alt="一位戴鸭舌帽的老人低头看手机，手机举得很近，另一只手扶在屏幕上方">
             </picture>
-            <figcaption>手机举到很近才看得清，是这个姿势最常见的原因。照片：Unsplash 上的 oldsoulframes<sup class="cite"><a href="sources.html#p2">2</a></sup></figcaption>
+            <figcaption>把手机举这么近，通常是因为看不清；也可能是屏幕太暗、字太小。照片：Unsplash 上的 oldsoulframes<sup class="cite"><a href="sources.html#p2">2</a></sup></figcaption>
           </figure>
         </div>
         <div class="prose">
@@ -506,8 +506,30 @@
 
     <section class="section section--alt" id="health" aria-labelledby="health-title">
       <div class="wrap stack--lg">
-        <div class="section-head"><h2 id="health-title">本站体检报告</h2><p class="lead">讲适老化的站点，自己得先过关。下面是第三方工具对这个线上站点的检查结果。</p></div>
-        <!-- HEALTH:TODO -->
+        <div class="section-head"><h2 id="health-title">本站体检报告</h2><p class="lead">讲适老化的站点，自己得先过关。下面是三份数字：本机的体检脚本、Google Lighthouse，以及我解释不了的地方。</p></div>
+        <div class="scoreboard">
+          <div class="score"><p class="score__n">100</p><p class="score__label">Lighthouse 无障碍</p><p class="score__note">Lighthouse 12，手机模式，线上地址</p></div>
+          <div class="score"><p class="score__n">0</p><p class="score__label">axe 违规</p><p class="score__note">四个页面，wcag2a/2aa/21aa/22aa 加 best-practice</p></div>
+          <div class="score"><p class="score__n">0</p><p class="score__label">布局偏移</p><p class="score__note">CLS 0，模拟 Slow 4G</p></div>
+          <div class="score"><p class="score__n">1.0<span>秒</span></p><p class="score__label">首屏最大内容绘制</p><p class="score__note">本机无头 Chrome，模拟 Slow 4G，三次中位数</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table table--trial">
+            <caption>线上站点的 Lighthouse 结果（2026-12-13，手机模式，未做任何规避）</caption>
+            <thead><tr><th scope="col">项目</th><th scope="col" class="num">分数 / 数值</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><td>性能</td><td class="num">99</td><td>线上冷启动，GitHub Pages 的服务器响应约 0.3 秒。同一份代码在前一次跑出 85，主要差在总阻塞时间（470 毫秒对 0），说明这个分数有波动</td></tr>
+              <tr><td>无障碍</td><td class="num">100</td><td>上一版是 96：坑清单的老花镜开关在手机上只剩图标、没有可读的名字，已修</td></tr>
+              <tr><td>最佳实践 / SEO</td><td class="num">100 / 100</td><td>—</td></tr>
+              <tr><td>LCP / CLS / TBT</td><td class="num">1.3 秒 / 0 / 0 毫秒</td><td>线上 Lighthouse；本机模拟 Slow 4G 时首页 LCP 是 1.0 秒（三次中位数）</td></tr>
+              <tr><td>传输量</td><td class="num">151 KiB</td><td>不含点开才加载的两段视频</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p><b>没做到的：</b>PageSpeed Insights 的线上服务当天配额用尽（429），所以上面是 Lighthouse 在本机跑线上的地址，不是 Google 服务器跑的结果。两者引擎相同，网络条件不同。</p>
+          <p><b>自动检查查不出的：</b>axe 能证明「没有明显违规」，证明不了「老人会用」。颜色对比度那一条在渐变背景上算不出来；视频字幕那一条是误报——两段视频没有音轨，也就没有字幕可加。真正该做的还是找三位 60 岁以上的人做任务测试，这一项到现在是 0 位。</p>
+        </div>
       </div>
     </section>
 
