@@ -1,0 +1,285 @@
+[
+ {
+  "rule": "R1",
+  "evidence": "搜索科室、医生、疾病",
+  "detail": "17pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "搜索科室、医生、疾病",
+  "detail": "对比度 2.41:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "搜索科室、医生、疾病",
+  "detail": "可点区域 357×41pt",
+  "fix": "首先，用户要求把这句话改得更短，不超过12个字。",
+  "version": 2
+ },
+ {
+  "rule": "R3",
+  "evidence": "app__search",
+  "detail": "对比度 2.41:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "限量 200 份，先到先得",
+  "detail": "17pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R1",
+  "evidence": "跳过 ×",
+  "detail": "12pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R4",
+  "evidence": "跳过 ×",
+  "detail": "可点区域 53×20pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R1",
+  "evidence": "预约挂号",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "app__quick",
+  "detail": "对比度 3.61:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "报告查询",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R1",
+  "evidence": "在线问诊",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R1",
+  "evidence": "门诊缴费",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R1",
+  "evidence": "亲情账户",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R1",
+  "evidence": "今日坐诊",
+  "detail": "17pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R1",
+  "evidence": "更多 ›",
+  "detail": "15pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "更多 ›",
+  "detail": "对比度 2.16:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "心血管内科 · 余号 3 · 图文 ¥30",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "心血管内科 · 余号 3 · 图文 ¥30",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "预约",
+  "detail": "15pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "预约",
+  "detail": "对比度 3.61:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "预约",
+  "detail": "可点区域 47×30pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R1",
+  "evidence": "内分泌科 · 余号 12 · 视频 ¥50",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "内分泌科 · 余号 12 · 视频 ¥50",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "呼吸内科 · 余号 27 · 图文 ¥20",
+  "detail": "14pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "呼吸内科 · 余号 27 · 图文 ¥20",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "首页",
+  "detail": "12pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "首页",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "首页",
+  "detail": "可点区域 78×42pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R3",
+  "evidence": "⌂",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "消息",
+  "detail": "12pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "消息",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "消息",
+  "detail": "可点区域 78×42pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R3",
+  "evidence": "☐",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "服务",
+  "detail": "12pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "服务",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "服务",
+  "detail": "可点区域 78×42pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R3",
+  "evidence": "♢",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "健康",
+  "detail": "12pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "健康",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "健康",
+  "detail": "可点区域 78×42pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R3",
+  "evidence": "◔",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R1",
+  "evidence": "我的",
+  "detail": "12pt 小于 18pt",
+  "fix": "主要文字不小于 18dp/pt"
+ },
+ {
+  "rule": "R3",
+  "evidence": "我的",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R4",
+  "evidence": "我的",
+  "detail": "可点区域 78×42pt",
+  "fix": "至少 44×44，适老版 60×60"
+ },
+ {
+  "rule": "R3",
+  "evidence": "○",
+  "detail": "对比度 2.8:1 低于 4.5",
+  "fix": "提高对比度到 4.5:1 以上"
+ },
+ {
+  "rule": "R6",
+  "evidence": "春季体检套餐 5 折起",
+  "detail": "适老版出现促销广告",
+  "fix": "删掉广告"
+ },
+ {
+  "rule": "R10",
+  "evidence": "全屏",
+  "detail": "没有长辈版入口",
+  "fix": "首页加「长辈版」入口"
+ }
+]

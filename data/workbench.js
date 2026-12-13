@@ -32,8 +32,8 @@ export const PROJECTS = [
     ],
     quote: 'Durable execution — Build agents that persist through failures and can run for extended periods, automatically resuming from exactly where they left off.',
     quoteUrl: 'https://github.com/langchain-ai/langgraph',
-    cmd: 'pip install -U langgraph langchain-ollama\npython - <<\'PY\'\nfrom langgraph.graph import StateGraph\n# 节点：读样本 → 查条款 → 调 Ollama → 打分 → interrupt 等人审 → 导出\nPY',
-    status: '源码或文档可见',
+    cmd: 'uv venv --python 3.12 .venv && uv pip install langgraph langgraph-checkpoint-sqlite\n.venv/bin/python tools/trial/langgraph_resume.py\n# 仓库里这条脚本会跑正常 / 超时 / 退回三个场景，并打印每个节点的执行次数',
+    status: '实测通过',
   },
   {
     id: 'dify', name: 'Dify', owner: 'langgenius', stars: 162955, license: '附条件的开源许可', version: '1.21.0',

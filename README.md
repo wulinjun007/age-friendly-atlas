@@ -34,6 +34,14 @@ node tools/audit-local.mjs /path/to/axe.min.js http://127.0.0.1:8765/index.html
 
 试跑那一节用的脚本在 `tools/trial/`：`shoot.mjs` 从页面截出样本与事实表，`prompt.mjs` 生成提示词，`llm.mjs` 发请求并记录用时与用量，`score.mjs` 对照标准答案打分。样本、标准答案与运行记录都在 `trial/` 下，可以直接复现。
 
+试跑工作台（LangGraph 的三条路径，需要 Python 3.12）：
+
+```bash
+uv venv --python 3.12 .venv && uv pip install langgraph langgraph-checkpoint-sqlite
+.venv/bin/python tools/trial/langgraph_resume.py
+# 打印正常执行 / 模型超时 / 人工退回三个场景里每个节点各跑了几次
+```
+
 重新渲染两段视频：
 
 ```bash

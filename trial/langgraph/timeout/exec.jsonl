@@ -1,0 +1,9 @@
+{"node": "load", "ms": 0, "t": "23:25:53", "rows": 42}
+{"node": "rules", "ms": 0, "t": "23:25:53", "found": 47}
+{"node": "model", "ms": 1525, "t": "23:25:55", "status": "timeout", "kept": 40}
+{"node": "model", "ms": 960, "t": "23:25:56", "status": "ok", "kept": 40}
+{"node": "score", "ms": 0, "t": "23:25:56", "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:56", "waiting": true, "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:56", "waiting": true, "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:56", "decision": "approve"}
+{"node": "export", "ms": 0, "t": "23:25:56"}

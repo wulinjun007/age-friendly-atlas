@@ -165,11 +165,34 @@
           <p><b>结论：</b>「本地优先、远程兜底」在网关这一层是配置问题，几行 YAML 就够；但「兜底之后结果对不对」不在网关的职责里，得靠后面的校验。</p>
         </div>
 
-        <h3>前三名为什么没有装</h3>
+
+        <h3>第一名真跑了：LangGraph 的三条路径</h3>
         <div class="prose">
-          <p>直说：这台机器装不动。<b>Dify</b> 要 Docker Compose 起 Postgres、Redis 和向量库，本机没有 Docker，磁盘也只剩十几 GB；<b>LangGraph</b> 和 <b>Paperclip</b> 都能装，但要跑完整流程得再接一个能判图的模型——24GB 内存里现在只剩几百 MB 可用，加载 6GB 的视觉模型会把正在用的其他程序挤掉。</p>
+          <p>装了 <code>langgraph 1.3.3</code> 加 SQLite 检查点，把六步写成节点：读样本、查条款、调模型、打分、人工审核、导出。模型走本机 Ollama（<code>qwen3:4b</code>）。下表是每个节点<b>实际执行了几次</b>，从运行日志里数出来的，不是设计意图。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table table--trial">
+            <caption>三个场景的节点执行次数（tools/trial/langgraph_resume.py，2026-12-13）</caption>
+            <thead><tr><th scope="col">场景</th><th scope="col" class="num">读样本</th><th scope="col" class="num">查条款</th><th scope="col" class="num">调模型</th><th scope="col" class="num">打分</th><th scope="col" class="num">人工</th><th scope="col" class="num">改单条</th><th scope="col" class="num">导出</th><th scope="col">结果</th></tr></thead>
+            <tbody>
+              <tr><td>正常执行</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td>4.8 秒跑完；召回 9 / 10</td></tr>
+              <tr><td>模型超时</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">—</td><td class="num">1</td><td>第一次抛超时，半成品留 40 字；续跑只重跑调模型</td></tr>
+              <tr><td>人工退回</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td>只重写被退回的第 3 条，v2 与 v1 并存</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p><b>「已完成的步骤不重跑」成立了：</b>超时之后，读样本和查条款都还是 1 次，重跑的只有失败的调模型。人工退回之后，模型也只调了 1 次，另开一个「改单条」节点只重写被退回的那一条。</p>
+          <p><b>召回 9 / 10，过了通过标准（≥8）。</b>但要看清这 9 个是怎么来的：全是确定性规则算出来的，不是模型判的。规则吐出 47 条原始发现，得先归并成 9 类——<b>去重比检测难</b>，这一步现在是手工规则，换一张界面就可能要改。</p>
+          <p><b>一个跑出来才看见的坑：</b>人工节点在恢复时被重放了两次（日志里两条 waiting）。LangGraph 的 interrupt 是从节点开头重放的，所以节点里 <code>interrupt()</code> 之前不能放有副作用的事，否则恢复一次就多做一次。这条不在文档首页，是日志里数出来的。</p>
+          <p><b>这一跑没覆盖的：</b>跑的是事实表，不是截图；视觉提取那一步没验（本机内存不够加载视觉模型）。所以它证明的是「回路成立」，不是「整条流水线成立」。</p>
+        </div>
+
+        <h3>Dify 和 Paperclip 为什么没装</h3>
+        <div class="prose">
+          <p><b>Dify</b> 要 Docker Compose 起 Postgres、Redis 和向量库，本机没有 Docker；<b>Paperclip</b> 要 Node 24 加内嵌 Postgres，本机是 Node 22，也没有装。两个都标「源码或文档可见」，复现步骤写在各自卡片里。</p>
           <p>所以这三项标的是「源码或文档可见」，不是「实测通过」。要复现，按各项目卡片里的命令走，另备一台内存 32GB 以上、装了 Docker 的机器。这一步没做，就不说它好用。</p>
-          <p>20 个里真跑过的只有一个：LiteLLM。它证明的是「远程挂了能回退到本地」这一件事，不代表整条评审流程能跑通。</p>
+          <p>20 个里真跑过两个：<b>LiteLLM</b> 证明「远程挂了能回退到本地」，<b>LangGraph</b> 证明「超时和退回之后不重跑已完成的步骤」。两件事都只覆盖各自那一段，不代表整条流水线在你的环境里也能跑通。</p>
         </div>
       </div>
 
@@ -188,7 +211,7 @@
         <h2>这一页靠不住的地方</h2>
         <ul class="dots-list">
           <li>分数是我按 README 打的，不是跑分。同一项目换个人打，可能差三到五分，排名在 70 到 80 分区间的会换位置。</li>
-          <li>20 个里只有 LiteLLM 一项在这台机器上真跑过。其余是「源码或文档可见」。</li>
+          <li>20 个里只有 LangGraph 和 LiteLLM 两项在这台机器上真跑过。其余是「源码或文档可见」。LangGraph 跑的是事实表，不是截图。</li>
           <li>「按任务自动选模型」这一项，读到的 20 个项目里没有一个能确证有这个能力，所以表里没有这一列。多数是手动选，少数是节点级或智能体级绑不同模型。</li>
           <li>星数是 2026 年 12 月 13 日的快照。这个月的数字下个月就会变。</li>
           <li>Dify 的截图来自它自己的仓库（<code>images/describe.png</code>，版本 1.21.0），只用于说明界面长什么样，不表示我实测过。</li>

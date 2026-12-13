@@ -1,0 +1,12 @@
+{"node": "load", "ms": 0, "t": "23:25:56", "rows": 42}
+{"node": "rules", "ms": 0, "t": "23:25:56", "found": 47}
+{"node": "model", "ms": 1126, "t": "23:25:57", "status": "ok", "kept": 40}
+{"node": "score", "ms": 0, "t": "23:25:57", "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:57", "waiting": true, "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:57", "waiting": true, "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:57", "decision": "reject"}
+{"node": "fix", "ms": 1080, "t": "23:25:58", "item": 2}
+{"node": "human", "ms": 0, "t": "23:25:58", "waiting": true, "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:58", "waiting": true, "recall": 0.9}
+{"node": "human", "ms": 0, "t": "23:25:58", "decision": "approve"}
+{"node": "export", "ms": 0, "t": "23:25:58"}
